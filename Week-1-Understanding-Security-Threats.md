@@ -2,18 +2,18 @@
 ## CIA Triad    
 
 **Confidentiality, Integrity, and Available (CIA)** 
-  - These three key principles are the foundation for what's widely referred to as the CIA triad. A guiding model for designing information security policies. 
-    - Integrity
-      - Keeping our data accurate and untampered with the data that we send or receive should remain the same throughout. 
-         - EX: Imagine if you downloaded a file off the Internet and the website you're downloading it from says the file is three megs. Then when you download it it turns out to be about 30 megs that's a red flag, something happened during the download something potentially unsafe. 
-    - Availability 
-      - The information we have is readily accessible to those people that should have it. 
-        - This could be many things like being prepared if your data is lost or if your system is down. 
+- These three key principles are the foundation for what's widely referred to as the CIA triad. A guiding model for designing information security policies. 
+  - Integrity
+    - Keeping our data accurate and untampered with the data that we send or receive should remain the same throughout. 
+       - EX: Imagine if you downloaded a file off the Internet and the website you're downloading it from says the file is three megs. Then when you download it it turns out to be about 30 megs that's a red flag, something happened during the download something potentially unsafe. 
+  - Availability 
+    - The information we have is readily accessible to those people that should have it. 
+      - This could be many things like being prepared if your data is lost or if your system is down. 
 
 ## Essential Security Terms    
 
 **Risk** 
-  - The possibility of loss and the event of an attack on the system. 
+- The possibility of loss and the event of an attack on the system. 
 
 **Vulnerability** 
   - A flaw in a system that could be exploited to compromise the system. 
