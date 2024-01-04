@@ -18,7 +18,7 @@
 **Vulnerability** 
   - A flaw in a system that could be exploited to compromise the system. 
     - EX: When you're writing a web app and enable a debug account for testing during development, but forget to disable it before launching the app. You now have a vulnerability in your app then an attacker can potentially discover.
-  - ** 0-day Vulnerability (Zero Day)** 
+  - **0-day Vulnerability (Zero Day)** 
     - A vulnerability that is not known to the software developer or vendor, but is known to an attacker. 
       - The name refers to the amount of time the software vendor has had to react to and to fix the vulnerability zero days. 
 
@@ -67,21 +67,95 @@
     - **Ransomware** 
       - An attack that holds your system or data hostage until you pay some ransom. 
 
-## Antimalware Protection, Malware Removal Reading    
+## Antimalware Protection, Malware Removal Reading
 
 **Gather and Identify** 
-  - If you suspect a computer is infected, you should gather information from the user. 
-    - Symptoms: 
-      - Running slower than nomrla
-      - Restarts on its own multiple times
-      - Uses all or a higher than normal amount of memory
-    - One way to monitor and verify is to review the activity on the computer’s resource manager where you can see open processes running on a system.
+- If you suspect a computer is infected, you should gather information from the user. 
+  - Symptoms: 
+    - Running slower than nomrla
+    - Restarts on its own multiple times
+    - Uses all or a higher than normal amount of memory
+   - One way to monitor and verify is to review the activity on the computer’s resource manager where you can see open processes running on a system.
 When looking at the resource manager, you might see a program with a name you do not recognize, a program that is using a lot of memory, or both. If you see a suspicious program, you should investigate this application by asking the user if it is familiar to them.  
 
 **Quarantine Malware** 
-  - dsaf 
-- **Botnet** 
+- Some malware communicates with bad actors or sends out sensitive information.  
+  - **Botnet** 
     - A number of Internet-connected devices, each of which runs one or more bots. 
+  - Because of malware's potential ability to communicate, you should quarantine the infected device. 
+    - Disconnect from the internet by turning off WiFi and unplugging the ethernet cable. Once the computer is disconnected, the malware can no longer spread to other computers on the network. 
+
+**Remove Malware** 
+- After quarantining the malware, run an offline malware scan. 
+  - The scan will help find and remove the malware while it's disconnected from the internet. 
+- All anti-virus/anti-malware programs rely on threat definition files to identify a virus or malware. These files are often updated automatically, but in the case of an infected computer they may be incomplete or unable to update. In this case, you may need to briefly connect to the internet to confirm that your malware program is fully updated.
+- The scan should successfully identify, quarantine, and remove the malware. 
+  - Threat definitions should be set to update automatically and to scan for and quarantine suspected malware. 
+  - Create a safe restore point, this way you know that if the system gets infected again, you have a safe restore point to go back to that is clean. 
+
+**Malware Education** 
+- Ways to protect against malware:
+  - Keep the computer and software updated
+  - Use a non-administrator account whenever possible
+  - Watch for suspicious links or downloads
+  - Limit your file-sharing
+  - Use antivirus software
 
 ## Malware Continued    
+
+There is Malware out there that can utilize someone else's machine to perform a task that is centrally controlled by the attacker. These compromised machines are known as bots.
+- **Botnet** 
+  - A group of computers which have been infected by malware and have come under the control of a malicious actor. The term botnet is a portmanteau from the words robot and network and each infected device is called a bot.
+    - EX: Instead of having one computer run computations, attackers can now have a 1,000 computers running computations and raking in more and more Bitcoin. 
+- **Backdoor** 
+  - A way to get into a system if the other methods to getting into the system aren't allowed. 
+    - Backdoors are most commonly installed after an attacker has gained access to your system and wants to maintain that access, even if you discovered your system has been compromised, you may not realize that a backdoor to your system exists. 
+- **Rootkit** 
+  - A collection of software or tools that an admin would use. 
+    - It allows admin level modification to an operating system. 
+  - This can be hard to detect because they can hide itself from the system using the system itself. 
+  - They could be running lots of malicious processes, but it would also not show up in Task Manager because it can hide its own presence. 
+- **Logic Bomb** 
+  - Malware that's intentionally installed after a certain event or time has triggered. 
+
+# Network Attacks  
+
+- **DNS Cache Poisoning** 
+  - Works by tricking a DNS server into accepting a fake DNS record that will point you to a compromised DNS server. 
+  - It then feeds you fake DNS addresses when you try to access legitimate websites.
+  - DNS cache poisoning can spread to other networks too. If other DNS servers are getting their DNS information from a compromised server, they'll serve those bad DNS entries to other hosts. 
+    - EX: Poisoning attack in Brazil where the attackers managed to poison the DNS cache of local ISPs by inserting fake DNS records for popular websites (Google, Gmail, Hotmail). They were tricked into downloading an applet which was designed to steal banking information. 
+- **Man-in-the-middle** 
+  - An attack that places the attack in the middle of two hosts that think they're communicating directly with each other. 
+    - The attack will monitor the information going to and from these hosts and potentially modify it in transit. 
+  - A common man-in-the-middle attack is a **session hijacking** or **cookie hijacking**. 
+    - EX: You logged into a website. Logging in authenticates you and that generates a session token that grants you access to the website. If someone was performing a session hijacking, they could steal that token and impersonate you on the website. 
+  - **Rogue Access Point Attack (Rogue AP)** 
+    - An access point that is installed on the network without the network administrator's knowledge. 
+      - EX: In a corporate environment, someone may plug a router into their corporate network to create a simple wireless network. Instead of a hacker having to directly connect into a network code, they can now just stand outside of the building and hop onto the wireless network that was created. 
+  - **Evil Twin** 
+    - Similar to Rogue AP but the premise of an Evil twin attack is for you to connect to a network that is identical to yours. 
+      - This identical network is our networks Evil twin and is controlled by our attacker. Once we connect to it, they will be able to monitor our traffic. 
+
+## Denial-of-Service (DoS) Attack  
+
+**DoS Attack** 
+- An attack that tries to prevent access to a service for legitimate users by overwhelming the network or server. 
+- An attack meant to shut down a machine or network, making it inaccessible to its intended users. DoS attacks accomplish this by flooding the target with traffic, or sending it information that triggers a crash. 
+  - Imagine you have a website that could only serve ten users. If someone was performing a denial of service attack, they would just take up all ten of those spots and legitimate users would have been denied the service because there's no more room for them. 
+- **Ping of Death (PoD)** 
+  - It works by sending a malformed ping to a computer. The ping would be larger in size than what the internet protocol was made to handle resulting in a buffering overflow. This can cause the system to crash and potentially allow malicious code to be exercised. 
+- **Ping Flood** 
+  - Sends tons of ping packets to the system. 
+    - Specifically it sends ICMP echo requests since a ping expects an equal number of ICMP echo replies. 
+      - If a computer can't keep up, than it'll be overwhelmed and taken down. 
+- **SNC Flood aka Half Open Attacks** 
+  - Similar to a ping flood, the server is being bombarded with SYN packets. 
+    - Remember that to make a TCP connection, a client sends a SYN packet to a server, it wants to connect to next, the server sends back a SYN-ACK message. Then the client sends an ACK message. 
+    - This means that the connections will stay open and taking the server's resources, which makes other users unable to connect to the server. 
+
+Most of these examples and definitions show the capability of what happens when a single computer/hacker can do. But imagine this with multiple computers/hackers, they could be flooding, attacking, disrupting, and taking down multiple websites and servers. 
+- **Distributed Denial-of-Service Attacks (DDoS)** 
+  - A DoS attack using multipe machines. 
+    - Needs a large volume of systems and they're usually assisted by botnet attackers. 
 
