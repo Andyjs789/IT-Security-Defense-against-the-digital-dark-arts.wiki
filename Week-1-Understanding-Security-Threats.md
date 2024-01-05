@@ -159,3 +159,159 @@ Most of these examples and definitions show the capability of what happens when 
   - A DoS attack using multipe machines. 
     - Needs a large volume of systems and they're usually assisted by botnet attackers. 
 
+# Other Attacks  
+## Client-Side Attacks  
+
+A common security exploit that can occur in software development and runs rampant on the web is the possibility for an attacker to inject malicious code.
+- We refer these as *Injection Attack*
+  - Essentially, they would be inputting code that clearly does not belong and would ultimately damage the structure. 
+    - EX: Consider someone who wants to do something malicious to that car. That person could inject your gas tank with a strawberry banana milkshake and that could ruin the car. So how do you fight against that? A hypothetical method to prevent this is adding a mechanism to your car that only accepts gasoline and no other liquids. 
+  - Injection attacks can be mitigated with good software development principles like validating input and sanitizing data. 
+- **Cross-site scripting (XSS) Attacks** 
+  - A type of injection attack where the attacker can insert malicious code and target the user of the service. 
+  - A common method to achieve a session hijacking. 
+    - Simple attack: They embed a malicious script on a website and the user executes the script without even knowing. 
+      - They would use that script to steal the users cookies and have access to a log into a website. 
+- **Sequel Injection Attack (SQL)** 
+  - Unlike an XSS that targets a user, SQL targets the entire website if the website is using a SQL data base.
+    - Attackers can run SQL commands that allow them to delete website data, copy it, and run other malicious commands. 
+
+## Password Attacks  
+
+**Password Attacks** 
+- Utilize software like password-crackers that try and guess your password.
+- **Brute force attack**
+  - Would constantly try different passwords non-stop until it works. 
+  - A CAPTCHA does well to distinguish humans from machines. 
+    - Are you a human? Please select the bridge in the pictures. 
+    - Without a CAPTCHA an automated system could keep trying to login to your account. 
+- **Dictionary Attack** 
+  - Unlike Brute force that would attempt every type of password (ABC1, ABC2), dictionary attacks use words that would be more commonly used in passwords (favorite sport, food, animal). 
+    - Best way to prevent this attack is to not use easy passwords. 
+
+## Deceptive Attacks  
+
+**Social Engineering**
+- An attack method that relies heavily on interactions with humans instead of computers. 
+  - If the systems administrator gets tricked into handling over their credentials, there's nothing you can do to stop it. 
+  - Essentially real life scammers. 
+- **Phishing attack** 
+  - Occurs when a malicious email is sent to a victim disguised as something legitimate. 
+    - One common phishing attack is an email saying your bank account has been compromised. It then gives you a link to click on to reset your password. When you go to the link, it looks like your bank's website, but it's actually a fake website. 
+- **Spear Phishing** 
+  - Specifically targets individual or group. 
+  - The fake email says your name or your family name specifically. 
+- **Spoofing** 
+  - A source masquerading around as something else. 
+    - Think of an email spoof. This is what happens when you receive an email with a misleading sender address.
+    - Imagine if you open the email you thought was from your friend Brian. Brian's real email address is in the front part and the email says that you have to check out this funny link. 
+- **Whaling** 
+  - A whale target is typically someone in a position of power, such as a wealthy person, executive, high-level government employee, etc. 
+- **Vishing**
+  - Cybercriminals use Voice over IP (VoIP) to make phone calls or leave voice messages pretending to be from reputable companies in order to trick victims into revealing personal information, such as banking details and credit card numbers.
+
+**Offline Attacks:** 
+**Baiting** 
+- An attack happening through physical contact.
+  - EX: An attacker will leave a USB drive somewhere and hope someone picks it up and uses it. 
+**Tailgating** 
+- Gaining access into a restricted area or building by following a real employee in. 
+  - Through lots of business, the building access is restricted through key card or other entry restrictions. 
+**Shoulder Surfing**
+- This malicious attack might have a specific victim or organization as their target. Shoulder surfing happens when a person looks over a victim’s shoulder to watch them enter login credentials, credit card numbers, or other sensitive information.
+
+# Module 1 Glossary 
+
+- **Adware:** Software that displays advertisements and collects data
+
+- **Attack:** An actual attempt at causing harm to a system
+
+- **Availability:** Means that the information we have is readily accessible to those people that should have it
+
+- **Backdoor:** A way to get into a system if the other methods to get in a system aren't allowed, it's a secret entryway for attackers
+
+- **Baiting:** An attack that happens through actual physical contact, enticing a victim to do something
+
+- **Botnet:** A collection of one or more Bots
+
+- **Bots:** Machines compromised by malware that are utilized to perform tasks centrally controlled by an attacker
+
+- **Brute force attacks:** A common password attack which consists of just continuously trying different combinations of characters and letters until one gets access
+
+- **CIA Triad:** Confidentiality, integrity, and availability. Three key principles of a guiding model for designing information security policies
+
+- **Confidentiality:** Keeping things hidden
+
+- **Cross-site scripting (XSS):** A type of injection attack where the attacker can insert malicious code and target the user of the service
+
+- **Denial-of-Service (DoS) attack:** An attack that tries to prevent access to a service for legitimate users by overwhelming the network or server
+
+- **Dictionary attack:** A type of password attack that tries out words that are commonly used in passwords, like password, monkey, football
+
+- **Distributed Denial-of-Service (DDoS) attack:** A DoS attack using multiple systems
+
+- **DNS Cache Poisoning Attack:** It works by tricking a DNS server into accepting a fake DNS record that will point you to a compromised DNS server
+
+- **Evil twin:** The premise of an evil twin attack is for you to connect to a network that is identical to yours but that is controlled by an attacker. Once connected to it, they will be able to monitor your traffic
+
+- **Exploit:** Software that is used to take advantage of a security bug or vulnerability
+
+- **Hacker:** Someone who attempts to break into or exploit a system
+
+- **Half-open attacks:** A way to refer to SYN floods
+
+- **Injection attacks:** A common security exploit that can occur in software development and runs rampant on the web, where an attacker injects malicious code
+
+- **Integrity:** Means keeping our data accurate and untampered with
+
+- **Keylogger:** A common type of spyware that's used to record every keystroke you make
+
+- **Logic bomb:** A type of Malware that's intentionally installed
+
+- **Malware:** A type of malicious software that can be used to obtain your sensitive information or delete or modify files
+
+- **Meddler in the middle (formerly known as Man in the Middle):** An attack that places the attacker in the middle of two hosts that think they're communicating directly with each other
+
+- **Password attacks:** Utilize software like password crackers that try and guess your password
+
+- **Phishing attack:** It usually occurs when a malicious email is sent to a victim disguised as something legitimate
+
+- **Ping flood:** It sends tons of ping packets to a system. If a computer can't keep up with this, then it's prone to being overwhelmed and taken down
+
+- **Ransomware:** A type of attack that holds your data or system hostage until you pay some sort of ransom
+
+- **Risk:** The possibility of suffering a loss in the event of an attack on the system
+
+- **Rogue Access Point (AP) Attack:** An access point that is installed on the network without the network administrator's knowledge
+
+- **Rootkit:** A collection of software or tools that an admin would use
+
+- **Screen lock:** A security feature that helps prevent unwanted access by creating an action you have to do to gain entry
+
+- **Session hijacking (cookie hijacking):** A common meddler in the middle attack
+
+- **Social engineering:** An attack method that relies heavily on interactions with humans instead of computers
+
+- **Spear phishing:** Phishing that targets individual or group - the fake emails may contain some personal information like your name, or the names of friends or family
+
+- **Spoofing:** When a source is masquerading around as something else
+
+- **Spyware:** The type of malware that's meant to spy on you
+
+- **SQL Injection Attack:** An attack that targets the entire website if the website is using a SQL database
+
+- **SYN flood:** The server is bombarded with SYN packets
+
+- **Tailgating:** Gaining access into a restricted area or building by following a real employee in
+
+- **Threat:** The possibility of danger that could exploit a vulnerability
+
+- **Trojan:** Malware that disguises itself as one thing but does something else
+
+- **Viruses:** The best known type of malware
+
+- **Vulnerability:** A flaw in the system that could be exploited to compromise the system
+
+- **Worms:** They are similar to viruses except that instead of having to attach themselves onto something to spread, worms can live on their own and spread through channels like the network
+
+- **0-Day Vulnerability (Zero Day):** A vulnerability that is not known to the software developer or vendor, but is known to an attacker
