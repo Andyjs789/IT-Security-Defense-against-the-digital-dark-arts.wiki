@@ -128,3 +128,126 @@ When people are trying to have a private communication process, they first must 
   - Granted by the digital signature mechanism, as the message can be authenticated or verified that it wasn't tampered with.
 - Non-repudiation 
   - Means that the author of the message isn't able to dispute the origin of the message. This message is assured to cam from the person that was claiming to have written the message. 
+
+## Symmetric Cryptography, Part Two  
+
+With symmetric encryption, we need some way to securely communicate the shared secret or key with the other party. The symmetric encryption algorithms are faster and more efficient at encrypting large amounts of data. 
+While asymmetric encryption works really well in untrusted environments, it's also computationally more expensive and complex. 
+Many secure communication schemes do now is take advantage of both. 
+- In asymmetric encryption, algorithm is chosen as a key exchange mechanism or cipher. What this means is that, the symmetric encryption key or shared secret, is transmitted securely to the other party using asymmetric encryption to keep the shared secret secure in transit. Once the shared secret is received, data can be sent quickly and efficiently and securely using an asymmetric encryption cipher.  
+  - In other words: Use Asymmetric to transmit the Symmetric key securely and the data can be sent quickly and efficiently and securely using an asymmetric encryption cipher. 
+
+**Message Authentication Codes (MAC)** 
+- A family of cryptographic functions that is parameterized by a symmetric key. Each of the functions can act on input data (called a “message”) of variable length to produce an output value of a specified length.
+- A bit of information that allows authentication of a received message, ensuring that the message came from the alleged sender and not a third party masquerading as them.
+- It is similar to digital signatures using public key cryptography. 
+  - It differs slightly since the secret key that's used to generate the MAC, is the same one that's used to verify it. 
+    - In this sense, it's similar to symmetric encryption system and the secret key must be agreed upon by all communicating parties beforehand or shared in some secure way. 
+
+**Keyed Hash Message Authentication Code (HMAC)** 
+- HMAC uses a cryptographic hash function along with a secret key to generate a MAC. 
+  - Any cryptographic hash functions can be used like SHA-1 or MD5. The strength or security of the MAC, is dependent upon the underlying security of the cryptographic hash function used. 
+    - The MAC is verified by the receiver by performing the same operation on the received message, then comparing the computed MAC with the one received with the message. If the MACs are the same, then the message is authenticated.
+
+**Cipher-Based Message Authentication Codes (CMAC)** 
+- Based on symmetric encryption ciphers, either block or stream. 
+  - The process is similar to HMAC, but instead of a using a hashing function to produce a digest, a symmetric cipher with a shared key is used to encrypt the message and the resulting output is used as the MAC. 
+
+**Cipher Block Chaining Message Authentication Codes (CBC-MAC)** 
+- A mechanism for building MACs using block ciphers. This works by taking a message and encrypting it using a block cipher operating in CBC mode.
+  - **CBC mode**
+    - An operating mode for block ciphers that incorporates the previously encrypted blocks ciphertext in the next blocks of plain texts so it builds a chain of encrypted blocks that require the full unmodified and chance to decrypt. 
+
+## Asymmetric Encryption Algorithms  
+
+Popular Key exchange Algorithm:
+- **Diffie-Hellman (DH)** 
+  - EX: First, Suzanne and Darryl agree on the starting number, that would be random and will be a very large integer. This number should be different for every session and doesn't need to be secret. Next, each person chooses another randomized large number, but this one is kept secret. Then, they combine their shared number with their respective secret number and send the resulting mixed to each other. Next, each person combines their secret number with the combined value they received from the previous step. The result is a new value that's the same on both sides without disclosing enough information to any potential eavesdroppers to figure out the shared secret.
+  - This algorithm was designed solely for key exchange. 
+  - Been used in the PKI System
+    -**Public Key Infrastructure System (PKI)** 
+      - Refers to tools used to create and manage public keys for encryption, which is a common method of securing data transfers on the internet. PKI is built into all web browsers used today, and it helps secure public internet traffic. 
+- **Elliptic Curve Cryptography (ECC)** 
+  - A public-key encryption system that uses the algebraic structure of elliptic curves over finite fields to generate secure keys. 
+    - Traditional public key systems make use of factoring large prime numbers, whereas ECC makes use of elliptic curves.
+  - An elliptic curve is composed of a set of coordinates that fit an equation similar to something like y to the second = x to the third plus ax + b. 
+    - Horizontal symmetry, which means that at any point in the curve can be mirrored along the x-axis and still make up the same curve.
+      - Any non-vertical line will intersect the curve in three places at most. It's this last property that allows elliptic curves to be used in encryption.
+    - The benefit of elliptic curve based encryption systems is that they're able to achieve security similar to traditional public key systems with smaller key sizes. 
+      - EX: A 256 bit elliptic curve key would be comparable to a 3072 bit RSA key. This is really beneficial, since it reduces the amount of data needed to be stored and transmitted when dealing with keys.
+
+Both Diffie-Hellman and DSA have elliptic curve variants, referred to as ECDH and ECDSA. 
+- The US NIST recommends the use of EC encryption, and the NSA allows its use to protect up to top secret data with 384 bit EC keys. 
+
+# Hashing  
+## Hashing  
+
+**Hashing (a hash function)** 
+- Hashing is a data security technique used to convert data values into alternate, unique identifiers called hashes for quick and secure access. Hashing can be used for data security because the one-way process prevents access to or tampering with the source data.
+- A type of function or operation that takes in an arbitrary data input and maps it to an output of fixed size, called hash or digest. 
+  - When you feed in any amount of data into a hash function and the resulting output will always be the same size, but the output should be unique to the input, such that two different inputs should never yield the same output. 
+  - Hashing can also be used to identify duplicate datasets and databases or archives to speed up searching of tables or to remove duplicate data to save space. 
+- **Cryptographic Hashing** 
+  - Distinctly different from encryption because cryptographic hash functions should be one directional. 
+    - They're similar in that you can input plain texts into the hash function and get output that's unintelligible, but you can't take the hash output and recover the plaintext.
+      - The ideal cryptographic hash function should be deterministic
+        - The same input value should always return the same hash value. 
+- **Hash Collision** 
+  - Two different inputs mapping to the same output. 
+
+**HASH EX:** 
+
+![image](https://github.com/Andyjs789/IT-Security-Defense-against-the-digital-dark-arts/assets/123623728/1de40979-d863-4616-a742-1a4892c40c03)  
+
+- The only difference is upper and lower case lettering, but that small difference creates a completely different hash output. 
+
+![image](https://github.com/Andyjs789/IT-Security-Defense-against-the-digital-dark-arts/assets/123623728/2b31714b-30b0-46c6-95be-38a32487554e)  
+
+- This uses a real hash function, *md5sum* 
+
+## Hashing Algorithms  
+
+**MD5** 
+- Popular and widely used hash function in the early 1990s as a cryptographic hashing function. 
+- Operates on a 512 bit block and generates 128 bit hash digest. 
+
+**SHA1** 
+- A more secure version of MD5, but because the flaw was not deemed critical MD5 continued. 
+- Part of the Secure Hash Algorithm suite of functions designed by the NSA and published in 1995. 
+- Operates 512 bit block and generates 160 digest. 
+- SHA2 and SHA3 are out.
+
+2004: MD5 was discovered to be susceptible to Hash Collisions. 
+2008: Demonstrated the ability to create a fake SSL certificate that validated due to an MD5 hash collision. 
+2017: The first full collision of SHA1 was published. Using significant CPU and GPU resources, two unique PDF files were created that result in the same SHA1 hash.
+
+**Message Integrity Check (MIC)** 
+- A hash digest in question. 
+- Think of it as a checksum for the message, ensuring that the contents of the message weren't modified in transit. 
+  - It doesn't use secret keys, which means the message isn't authenticated. There's nothing stopping an attacker from altering the message, recomputing the checksum, and modifying the MIC attached to the message. 
+  - Think of MICs as protecting against accidental corruption or loss, but not protecting against tampering or malicious actions.
+
+## Hashing Algorithms (Cont.)  
+
+When you log into your email account, the password you entered is run through the hashing function and then the resulting hash digest is compared against the hash on file. If the hashes match, then we know the password is correct and you're authenticated.
+- By only storing password hashes, the worst the attacker would be able to recover would be password hashes, which aren't really useful on their own. 
+  - If the attacker wanted to figure out what passwords correspond to the hashes they stole. They would perform a brute force attack against the password hash database. 
+
+A successful brute force attack, against even the most secure system imaginable, is a function of attacker time and resources. 
+  - Brute force attacks technically cannot be stopped. If an attacker has unlimited time and or resources, any system can be brute forced. 
+
+Another common method to help raise the computational bar and protect against brute force attacks, is to run the password through the hashing function multiple times. 
+
+**Rainbow Table**
+- A pre computed table of all possible password values, and their corresponding hashes.
+- A rainbow table is a tool used by hackers to decipher encrypted passwords from a set of hashes. Starting with the last hash in each chain, they work their way back through the rainbow table's hashes until they locate one that matches the target hash.  
+
+![image](https://github.com/Andyjs789/IT-Security-Defense-against-the-digital-dark-arts/assets/123623728/d8f9bbac-0509-40b9-9ebe-31e4e17aca47)  
+
+- An attacker can determine what the corresponding password is for a given hash, by just looking up the hash in their rainbow table. This is unlike a brute force attack, where the hash is computed for each guess attempt. 
+  - How to protect yourself from rainbow tables? 
+    - **Password Salt** 
+      - Additional randomized data that's added into the hashing function to generate a hash that's unique to the password and salt combination. 
+        - How it works: A randomly chosen large salt is concatenated or attacked onto the end of the password. The combination of salt and password is then run through the hashing function to generate the hash, which is then stored alongside the salt. What this means now for an attacker, is that they'd have to compute a rainbow table for each possible salt value. If a large salt is used, the computational and storage requirements to generate useful rainbow tables becomes almost infeasible. 
+          - Early UNIX systems used 12 bit salt which was a total of 4096 salts. 
+          - Modern systems have 128bit salts so there is 2^1l28 power possible salts, an attack would take way too much resources. 
