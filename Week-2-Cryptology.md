@@ -251,3 +251,240 @@ Another common method to help raise the computational bar and protect against br
         - How it works: A randomly chosen large salt is concatenated or attacked onto the end of the password. The combination of salt and password is then run through the hashing function to generate the hash, which is then stored alongside the salt. What this means now for an attacker, is that they'd have to compute a rainbow table for each possible salt value. If a large salt is used, the computational and storage requirements to generate useful rainbow tables becomes almost infeasible. 
           - Early UNIX systems used 12 bit salt which was a total of 4096 salts. 
           - Modern systems have 128bit salts so there is 2^1l28 power possible salts, an attack would take way too much resources. 
+
+# Cryptography Applications 
+## Public Key Infrastructure  
+
+**Public Key Infrastructure (PKI)** 
+- A system that defines the creation, storage and distribution of digital certificates. 
+  - **Digital Certificates** 
+    - A file that proves that an entity owns a certain public key.
+      - A certificate contains information about the public key, the entity it belongs to, and a digital signature from another party that has verified this information. 
+
+**Certificate Authority (CA)** 
+- The entity that is responsible for storing, issuing, and signing certificates. 
+
+**Registration Authority (RA)** 
+- Responsible for verifying the identities of any entities requesting certificates to be signed and stored with the CA. 
+
+This role is usually lumped together with the CA. A central repository is needed to securely store and index keys, and a certificate management system of some sort, makes managing access to storage certificates and issuance of certificates easier. 
+There are different types of certificates that have different applications.
+- Most familiar would be SSL or TLS
+  - SSL/TLS stands for secure sockets layer and transport layer security. It is a protocol or communication rule that allows computer systems to talk to each other on the internet safely. SSL/TLS certificates allow web browsers to identify and establish encrypted network connections to web sites using the SSL/TLS protocol. 
+  - Client: Web browser, verifies that the subject of the certificate matches the host name of the server the client is trying to connect to. The client also verifies that the certificate is signed by a certificate authority that the client trusts. 
+  - It is possible for a certificate to be valid for multiple host names. 
+    - **Wildcard Certificate** 
+      - Where the host name is replaced with an asterix denoting validity for all host names within a domain. 
+    - **Self Signed Certificate**
+      - Basically be signed your own public key using your private key. Unless you already trusted this key, this certificate would fail to verify. 
+    - **SSL/TLS Client Certificate** 
+      - Optional component of SSL/TLS connections and less commonly seen that server certificates. 
+      - These are certificates that are bound to clients and are used to authenticate the client to the server, allowing access control to an SSL/TLS service. 
+  
+These are different from server certificates, in that the client certificates aren't issued by a public CA. Usually, the service operator would have their own internal CA which issues and manages client certificates for their service. 
+
+    - **Code Signing Certificates** 
+      - Used for signing executable programs. This allows users of the signed applications to verify the signatures and ensure that the application was not tampered with. It also lets them verify that the application came from the software author and is not a malicious twin. 
+
+Certificate Authority Trust: 
+- PKI is dependent on trust relationships between entities and clients. 
+  - This trust starts with **Root Certificate Authority** 
+    - These are self-signed because they are the start and there is no higher authority that can sign on the behalf. 
+    - This root certificate authority can now use the self-signed certificate and the associated private key to begin signing other public keys and issuing certificates. It builds a tree structure with the root private key at the top of the structure. 
+    - If the root CA signs a certificate and sets a field in the certificate called CA to true, this marks a certificate as an intermediary or subordinate CA. 
+      - This means that the entity that this certificate was issued to can now sign other certificates, and this CA has the same trust as the root CA. 
+      - **Intermediary CA**
+        - Can also assign other intermediate CAs. 
+A certificate that has no authority as a CA is known as an end-entity or leaf certificate. 
+In order to bootstrap this chain of trust, you have to trust a root CA certificate, otherwise, the whole chain is untrusted. This is done by distributing root CA certificates via alternative channels. Each major OS vendor ships a large number of trusted root CA certificates with their OS. 
+
+## Certificates  
+
+The X.509 standard is what defines the format of digital certificates. Used in 1988 and now currently the standard is Version 3. 
+- Also defines a certificate revocation list.
+  - **Certificate Revocation List (CRL)** 
+    - A means to distribute a list of certificates that are no longer valid. 
+- The fields defined in an X.509
+  - **Version** 
+    - What version of the X.509 standard the certificate adheres to. 
+  - **Serial Number** 
+    - A unique identifier for the certificate assigned by the CA, which allows the CA to manage and identify individual certificates. 
+  - **Certificate Signature Algorithm** 
+    - This field indicates what public key algorithm is used for the public key and what hashing algorithm is used to sign the certificate. 
+  - **Issuer Name** 
+    - This field contains information about the authority that signed the certificate. 
+  - **Validity**
+    - Has two sub fields, *Not Before* and *Not After*
+    - Defines the dates when the certificate is valid for. 
+  - **Subject** 
+    - Contains identifying information about the entity the certificate was issued to. 
+  - **Subject Public Key Info** 
+    - These two subfields define the algorithm of the public key along with the public key itself. 
+    - **Certificate Signature Algorithm** 
+      - Same as the subject public key and field, these two fields **MUST** match. 
+  - **Certificate Signature Value** 
+    - The digital signature data itself. 
+  - **Certificate Fingerprints** 
+    - These are not in the fields in the certificate itself, but are computed by clients when validated or inspecting certificates.  
+
+Alternative to the centralized PKI model of establishing trust and binding identities is what's called the web of trust.
+**Web of Trust**
+- Individuals sign public keys instead of CA. 
+  - Before an individual signs a key, they should first verify the person's identity through an agreed upon mechanism, usually by checking some form of identification, driver's license, passport, etc. 
+    - Once they've determined the person is who they claim to be, signing their public key is basically vouching for this person. 
+      - This is reciprocal, both parties sign each others keys.  
+- **Key Signing Parties** 
+  - Where participants perform the same verification and signing. At the end of the party, everyone's public keys should have been signed by every other participant, establishing a web of trust. 
+
+## Cryptography in Action  
+
+HTTPS is the secure version of HTTP, the hypertext transport protocol. 
+- HTTPS can also be called HTTP over SSL or TLS since it's essentially encapsulating the HTTP traffic over an encrypted secured channel utilizing SSL or TLS.
+
+**TLS**
+- It's important to call out that TLS is actually independent of HTTPS, and is actually a generic protocol to permit secure communications and authentication over a network. 
+  - TLS is also used to secure other communications aside from web browsing like VoIP calls, such as Skype or Hangouts, email, instant messaging, and even WIFI network security. 
+- TLS grants us three things: 
+  - A secure communication line
+    - Data being transmitted is protected from potential eavesdroppers. 
+  - The ability to authenticate both parties communicating, through typically only the server is authenticated by the client. 
+  - The integrity of communications
+    - There are checks to ensure that messages aren't lost or altered in transit. 
+- TLS essentially provides a secure channel for an application to communicate with the service. 
+  - The mechanism to establish this channel is referred to as a TLS handshake.
+    - **TLS Handshake** 
+      - The handshake process kicks off with a client establishing a connection with a TLS enabled service referred to in the protocol as ClientHello. 
+        - This includes information about the client, like the version of the TLS that the client supports, a list of cipher suites that it supports, and maybe some additional TLS options.
+      - The server then responds with a ServerHello message in which it selects the highest protocol version in common with the client and chooses a cipher suite from the list to use. 
+      - It also transmits its digital certificate and a final ServerHelloDone message.
+      - The client would then validate the certificate that the server sent over to ensure that it's trusted and it's for the appropriate host name. Assuming the certificate checks out, the client then sends a ClientKeyExchange message. 
+        - The client chooses a key exchange mechanism to securely establish a shared secret with the server which will be used with a symmetric encryption cipher to encrypt all further communications. 
+        - The client also sends a ChangeCipherSpec message indicating that it's switching to secure communications now that it has all the information needed to begin communicating over the secure channel. 
+      - Followed by an encrypted Finished message which also serves to verify that the handshake completed successfully.
+      - The server replies with a ChangeCpherSpec and an encrypted Finished message, once the shared secret is received. 
+      - Once complete, application data can begin to flow over the now secured channel 
+![image](https://github.com/Andyjs789/IT-Security-Defense-against-the-digital-dark-arts/assets/123623728/e93b5015-cfd1-4d2d-bb0b-73183f51ce20)  
+
+  - **Session Key** 
+    - The shared symmetric encryption key used in TLS sessions to encrypt data being sent back and forth. 
+    - This key is derived from a public private key, if the private key is compromised then an attacker could decode all messages that were encoded with that key. 
+      - To defend against this there is Forward Secrecy
+        - **Forward Secrecy** 
+          - This is a property of a cryptographic system so that even in the event that the private key is compromised, the session keys are still safe.
+        - **SSH** 
+          - A secure network protocol that uses encryption to allow access to a network service over unsecured networks.
+> It's very important that remote login and Shell protocols use encryption. Otherwise, these services will be transmitting user names and passwords along with keystrokes and terminal output in plain text.
+          - SSH uses public key cryptography to authenticate the remote machine that the client is connecting to and has provisions to allow user authentication via client certificates if desired. 
+          - SSH is very flexible and supports:
+            - Variety of different key exchange mechanisms like DH
+            - Variety of symmetric encryption ciphers
+            - Variety of authentication methods 
+> When using public key authentication, a key pier is generated by the user who wants to authenticate. They then must distribute those public keys to all systems that they want to authenticate to using the key pair. 
+
+**Pretty Good Privacy (PGP)** 
+- An encryption application that allows authentication of data, along with privacy from third parties, relying upon asymmetric encryption to achieve this.
+  - It's most commonly used for encrypted email communication, but it's also available as a full disk encryption solution or for encrypting arbitrary files, documents or folders. 
+- PGP is widely regarded as very secure, with no known mechanisms to break the encryption via cryptographic or computational means 
+
+## Securing Network Traffic  
+
+**Virtual Private Network (VPN)** 
+- A mechanism that allows you to remotely connect a host or network to an internal private network, passing the data over a public channel, like the internet. 
+  - VPN Solutions:
+    - **Internet Protocol Security (IPsec)** 
+      - A VPN protocol that was designed in conjunction with IPV6. 
+      - IPsec works by encrypting an IP packet and encapsulating the encrypted packet inside an IPsec packet. 
+        - This encrypted packet then gets routed to the VPN end-point where the packet is de-encapsulated and decrypted then sent to the final destination. 
+![image](https://github.com/Andyjs789/IT-Security-Defense-against-the-digital-dark-arts/assets/123623728/c28f9bc5-74ae-42cb-ae18-09e5b746170a)  
+      - IPsec supports two modes of operations:
+        - Transport Mode  
+          - When transport mode is used, only the payload of the IP packet is encrypted, leaving the IP headers untouched. 
+            - Authentication headers are also used, header values are hashed and verified along with the transport and application layers. This would prevent the use of anything that would modify these values like NAT or PET.
+        - Tunnel Mode 
+          - In tunnel mode, the entire IP packet, header payload and all, is encrypted and encapsulated inside a new IP packet with new headers.  
+While not a VPN solution itself, L2TP or layer two tunneling protocol is typically used to support VPNs. 
+- **L2TP**
+  - Doesn't provide encryption itself, it's a simple tunneling protocol that allows encapsulation of different protocols or traffic over a network that may not support the type of traffic being sent.
+  - L2TP can also just segregate and manage the traffic.
+  - ISPs will use L2TP to deliver network access to a customer's end point. 
+    - Combination of L2TP and IPsec is L2TP IPsec. 
+      - The establishment of an L2TP IPsec connection works by first negotiating an IPsec security association which negotiates the details of the secure connection including key exchange if used. 
+        - It can also share secrets, public keys and a number of other mechanisms. 
+      - Secure communication is established using encapsulating security payload. It's a part of the IPsec suite of protocols which encapsulates IP packets providing confidentiality, integrity and authentication of the packets. 
+      - Once secure encapsulation has been established, negotiation and establishment of the L2TP tunnel can proceed.
+      - L2TP packets are now encapsulated by IPsec protecting information about the private intern network. 
+        - An important distinction to make in this setup is the difference between the tunnel and the secure channel.
+          - **Tunnel** 
+            - The tunnel is provided by L2TP which permits the passing of unmodified packets from one network to another.
+          - **Secure Channel** 
+            - The secure channel, on the other hand, is provided by IPsec which provides confidentiality, integrity and authentication of data being passed. 
+
+SSL, TLS is also used in some VPN implementations to secure network traffic as opposed to individual sessions or connections.
+  - An example of this is OpenVPN
+    - Uses the open SSL library to handle key exchange and encryption of data along with control channels. 
+      - This enables OpenVPN to make use of all the ciphers implemented by the open SSL library. 
+    - Authentication methods supported our pre-shared secrets, certificate-based and user name password. 
+      - Certified-Base
+        - Certificate-based authentication would be the most secure option, but it requires more support and management overhead since every client must have a certificate.
+      - Username Password
+        - User name password authentication can be used in conjunction with certificate authentication, providing additional layers of security. 
+      - OpenVPN can operate over either TCP or UDP, typically over ports 1194.
+      - It supports pushing network configuration options from the server to a client and it supports two interfaces for networking.
+      - It can either rely on a layer 3 IP tunnel or a layer 2 ethernet tap. 
+        - The ethernet tap is more flexible, allowing it to carry a wider range of traffic. 
+
+## Cryptographic Hardware  
+
+**TPM** 
+![image](https://github.com/Andyjs789/IT-Security-Defense-against-the-digital-dark-arts/assets/123623728/9cc4d932-fcde-4eb5-a41f-b58db90b3e09)  
+- This is a hardware device that's typically integrated into the hardware of a computer that's a dedicated crypto processor.
+- TPMs offer secure generation of: 
+  - Secure generation of keys
+    - A TPM has unique secret RSA key burned into the hardware at the time of manufacturer, which allows the TPM to perform things like hardware authentication.
+    - This can detect unauthorized hardware changes to a system.   
+  - Random number generation
+  - Remote attestation
+    - The idea of a system authenticating its software and hardware configuration to a remote system. 
+      - This enables the remote system to determine the integrity of the remote system. 
+        - This can be done using a TPM by generating a secure hash of the system configuration using the unique RSA key embedded in the TPM itself.
+  - Data binding and sealing 
+    - It involves using the secret key to derive a unique key that's then used for encryption of data. 
+      - This binds the encrypted data to the TPM and by extension the system the TPM is installed in, since only the key stored in hardware in the TPM will be able to decrypt the data. 
+    - Data sealing is similar to binding since data is encrypted using the hardware backed encryption key. But, in order for the data to be decrypted, the TPM must be in a specified state.
+> The most secure implementation is the discrete chip since these chip packages also incorporate physical tamper resistance to prevent physical attacks on the chip. 
+- On Mobile devices they have secure element.
+  - **Secure Element** 
+    - Similar to a TPM, it's a tamper resistant chip often embedded in the microprocessor or integrated into the mainboard of a mobile device.  
+      -It supplies secure storage of cryptographic keys and provides a secure environment for applications. 
+- The evolution of Secure Element was TEE. 
+  - **Trusted Execution Environment (TEE)** 
+    - It provides a full-blown isolated execution environment that runs alongside the main OS.  
+      - This provides isolation of the applications from the main OS and other applications installed there.
+    - It also isolates secure processes from each other when running in the TEE. 
+TPMs are most commonly used to ensure platform integrity, preventing unauthorized changes to the system either in software hardware and full disk encryption, utilizing the TPM to protect the entire contents of the disc. 
+
+**Full Disk Encryption (FTE)** 
+- The practice of encrypting the entire drive of the system, not just sensitive files in the system. 
+  - Options for FTE
+    - PGP
+      - Commercial Product 
+    - Bitlocker 
+      - Microsoft product that integrates well with TPM.
+    - Filevault 2
+      - Apple Product
+    - dm-crypt 
+      - Open source software which provides encryption for Linux systems. 
+- An FTE D configuration will have one partition or logical partition that holds the data to be encrypted, typically, the root volume, where the OS is installed. 
+  - In order for the volume to be booted, it must first be unlocked at boot time. 
+    - Because the volume is encrypted, the BIOS can't access data on this volume for boot purposes. 
+      - This is why FTE configurations will have a small unencrypted boot partition that contains elements like the kernel, bootloader and a NRD.
+    - At boot time, these elements are loaded which then prompts the user to enter a pass phrase to unlock the disk and continue the boot process.
+- FTE can also incorporate the TPM, utilizing the TPM encryption keys to protect the disk. And, it has platform integrity to prevent unlocking of the disk if the system configuration has changed. 
+
+Random or Random numbers. 
+- This is a very important concept in encryption. Because if your number selection process isn't truly random, then there can be some kind of pattern that an adversary could discover through close observation and analysis of encrypted messages over time. 
+  - **Pseudorandom** 
+    - Something that is not truly random. 
+  - **Entropy Pool** 
+    - A source of random data to help seed random number generators. 
+  - There's also dedicated random number generators and pseudorandom number generators, that can be incorporated into a security appliance or server. 
