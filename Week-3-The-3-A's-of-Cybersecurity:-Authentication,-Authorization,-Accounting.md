@@ -177,3 +177,113 @@ Kerberos enforces strict time requirements, requiring the client and server cloc
 The trust model of Kerberos is also problematic, since it requires clients and services to have an established trust and the Kerberos server in order to authenticate using Kerberos. 
 - This means it's not possible for users to authenticate using Kerberos, from unknown or untrusted clients. 
   - Such as BYOD, these would be incompatible or at least very challenging. 
+
+## TACACS+
+
+**Terminal Access Controller Access-Control System Plus** 
+- It's a Cisco developed AAA protocol that was released as an open standard in 1993. 
+- TACACS plus is primarily used for device administration, authentication, authorization, and accounting
+  - As opposed to RADIUS, which is mostly used for network access, AAA.
+- Though the differences are primarily related to the authorization and accounting portions, more so than authentication.
+- TACACS plus is mainly used as an authentication system for network infrastructure devices, which tend to be high-value targets for attackers.  
+
+TACACS+ separates Authentication, Authorization, and Accounting. It allows granular access control. Packet Encryption. RADIUS encrypts only the password in the access request packet. TACACS+ encrypts the entire packet content, ensuring a higher level of security.
+
+## Single Sign-On  
+
+**Single Sign-On (SSO)** 
+- An authentication concept that allows users to authenticate once to be granted access to a lot of different services and applications. 
+- SSO is accomplished by authenticating to a central authentication server, like an LDAP server.
+  - Then provides a cookie or token that can be used to get access to applications configured to use SSO. 
+    - Kerberos is a good EX:
+      - The user would authenticate against the Kerberos service once, which would then grant them a ticket-granting ticket.
+      - This can then be presented to the ticket-granting service in place of traditional credentials. The user can enter credentials once and gain access to a variety of services. 
+  - It allows users to have one set of credentials that grant access to lots of services, making it less likely that passwords will be written down or stored insecurely.
+  - This should also reduce the overhead for password assistance support and removes time spent re-authenticating. 
+- Downside:
+  - An attacker that manages to compromise the account has access to all applications and services that the account is permitted to ask. 
+- Theft of SSO session cookies or tokens
+    - Instead of targeting the credentials directly, they can try to steal the tokens directly since that token gives full access without requiring full authentication until the token expires.
+An Example of an SSO system is the **OpenID decentralized authentication system**
+- This is an open standard that allows participating sites known as relying parties to allow authentication of users utilizing a third-party authentication service. 
+  - This allows sites to permit authentication without requiring the site itself to have authentication infrastructure, which can be tricky to implement and maintain.
+- It also lets users access a site without requiring them to create a new account, simplifying access management across a wide variety of sites. 
+- To ask for authentication:
+  - The relying party looks up the OpenID provider, then establishes a shared secret with the provider if one doesn't already exist. 
+    - The shared secret will be used to validate the OpenID provider messages. 
+  - Then the user will be redirected or asked to authenticate in a new window through the identities providers login flow. 
+  - Once authenticated, the user will be prompted to confirm if they trust the relying party or not. 
+  - Once confirmed, credentials are relayed to the relying party, typically in the form of a token, not actual user credentials, which indicates the user is now authenticated to the service. 
+
+# Authorization  
+## Authorization and Access Control Methods  
+
+**Authorization** 
+- Pertains to describing what the user account has access to or does not have access too. 
+
+If they're not permitted or authorized to access to service, the request would be denied by the ticket granting service. If the user is authorized, the ticket granting service, would return a ticket, which authorized the user to access the service. One very popular open standard for authorization and access delegation is OAuth, used by companies like Google, Facebook, and Microsoft.
+
+## Mobile Security Methods  
+
+-**Phishing:** Phishing attacks can use SMS messaging, email accounts, messages via numerous social media applications, or malicious links in browsers to target your mobile devices.
+
+-**Malicious applications (malware):** Malware can take the form of apps designed to collect and transmit personal and corporate information to third parties.
+
+-**Insecure Wi-Fi and “meddler in the middle” attacks:** An attacker places themself in the middle of two hosts that think they're communicating directly. The attacker may monitor the information from these hosts and potentially modify it in transit. Open or "free" Wi-Fi hotspots are especially susceptible to meddler in the middle and similar attacks.
+
+-**Poor update habits for devices and apps:** An example is failure to install security patches regularly deployed through software and firmware updates. Unpatched devices and applications often contain exploits and vulnerabilities that attackers may use to collect sensitive data. 
+
+## Access Control  
+
+**OAuth** 
+- An open standard that allows users to grant third-party websites and applications access to their information without sharing account credentials. 
+  - Typically, this prompt will specifically list which pieces of information or access are being requested. 
+  - Once confirmed, the identity provider will supply the third party with a token that gives them access to the user's information.
+  - This token can then be used by the third party to access data or services offered by the identity provider directly on behalf of the user.  
+> EX: Games wants access to your Facebook profile to put onto their leaderboard.  
+  - The access token would have a scope which says that it can only be used to access email, not other services associated with the account. 
+- OAuth permissions can be used in phishing style attacks to gain access to accounts without requiring credentials to be compromised. 
+  - This works by sending phishing emails to potential victims that look like legitimate OAuth authorization requests. Which asked the user to grant access to some aspects of their account through OAuth.
+  - Once the user grants access, the attacker has access to the account through the OAuth authorization token.  
+- It's important to distinguish between OAuth and open ID. 
+  - OAuth is specifically an authorization system and open ID is an authentication system though they're usually used together.
+  - Open ID connect is an authentication layer built on top of OAuth point designed to improve upon open ID, and build better integration with OAuth authorizations.  
+![image](https://github.com/Andyjs789/IT-Security-Defense-against-the-digital-dark-arts/assets/123623728/adefb380-f80d-483f-87c9-3ff639a85f7b)
+  
+TACACS+ is a part of AAA System. 
+- It handles authorization along with authentication. 
+  - This is done once a user is authenticated by allowing or disallowing access for the user account to run certain commands or access certain devices. 
+  - This not only allows admin access for users that administer devices while still allowing less privileged access to other users when necessary. 
+  - EX: since your networking teams are responsible for configuring and maintaining your network switches. Routers and other infrastructure, you'd give them admin access to your network and equipment. Meanwhile, you can have limited read only access to your support team since they don't need to be able to make changes to switch configurations in their jobs. Read only access is enough for them to troubleshoot problems. The rest of the user accounts would have no access at all and wouldn't be permitted to connect to the networking infrastructure. 
+
+RADIUS also allows you to authorize network access. 
+- You may want to permit some users to have WiFi and VPN access while others may not need this. 
+- When they authenticate to the radius server, if the authentication succeeds, the radius server returns configuration information to the network access server. This includes authorizations, which specifies what network services the user is permitted to access. 
+
+## Access Control List 
+
+**Access Control List (ACL)**
+- A way of defining permissions or authorizations for objects. 
+  - The most common would be with file system permissions. 
+    - A file system would have an ACL which is a table or database, with a list of entries specifying access rights for individuals or groups for various objects on the file system like folders, files, or programs. 
+![image](https://github.com/Andyjs789/IT-Security-Defense-against-the-digital-dark-arts/assets/123623728/44de2dee-2384-4bd1-b2d2-31baca62afef)
+  
+    - These individual access permissions per object are called access control entries and they make up the ACL. 
+    - Individual entries can define permissions controlling whether or not a user or group can read, write or execute objects. 
+- ACLs are also used extensively in network security, applying access controls to routers, switches, and firewalls. 
+  - Network ACLs are used for restricting and controlling access to host their services running on hosts within your network.  
+  - Network ACLs can be defined for incoming and outgoing traffic. They can also be used to restrict external access to systems and limit outgoing traffic to enforce policies or to prevent unauthorized outbound data transfers. 
+
+# Accounting  
+## Tracking Usage and Access  
+
+**Accounting** 
+- Keeping records of what resources and services your users access or what they did when they were using your systems. 
+- TACACS+ is a device access AAA system that manages who has access to your network devices and what they do on them.
+- Cisco's AAA system supports accounting of individual commands executed connection to and from network devices, commands executed in privileged mode and network services and system details like configuration reloads or reboots. 
+- Radius would track details like session duration, client location and bandwidth or other resources used during the session. This is because radius is a network access AAA system so it tracks details about network access and usage. 
+  - Radius accounting kicks off with the network access server sending an accounting request packet to the accounting server that contains an event record to be logged. 
+  - This starts the accounting session on the server. The server replies with an accounting response indicating that the message was received.
+  - The NAS will continue sending periodic accounting messages with statistics of the session until an accounting stop packet is received. 
+    - Radius accounting can be used for billing purposes by ISPs. Because it records the length of a session and the amount of data sent and received by the user.
+    - This data can also be used to enforce data or time quotas, limiting the duration of sessions or restricting the amount of data that can be sent or received.  
