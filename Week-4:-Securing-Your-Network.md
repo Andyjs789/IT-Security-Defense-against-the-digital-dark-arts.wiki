@@ -167,3 +167,6 @@ Lots of popular proxy solutions support a reverse proxy configuration like HAPro
 - VPNs are commonly used to provide secure remote access and link two networks securely. 
 - EX: Let's say we have two offices, located in buildings that are on opposite sides of town. We want to create one unified network that would let users in each location seamlessly connect to devices and services in either location. We could use a site-to-site VPN to link these two offices to the people in the offices, everything would just work. They'd be able to connect to a service hosted in the other office without any specific configuration. 
   - Using a VPN tunnel, all traffic between the two offices can be secured using encryption. This lets the two remote networks join each other seamlessly. This way, clients on one network can access devices on the other without requiring them to individually connect to a VPN service.   
+
+# Wireless Security  
+## WEP Encryption and Why You Shouldn't Use It  
