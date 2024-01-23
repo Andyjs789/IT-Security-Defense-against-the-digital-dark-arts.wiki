@@ -177,4 +177,85 @@ Lots of popular proxy solutions support a reverse proxy configuration like HAPro
   - Unlike wire networks, packets could be intercepted by anyone with physical proximity to the access point or client station. Without some form of encryption to protect the packets, wireless traffic would be readable by anyone nearby who wants to listen. 
 - It was discounted in 2004 for being very poor at providing confidentiality or security. 
 - WEP is OUTDATED and SHOULD not be used anymore. 
-  - 
+  - WEP use the RC4 symmetric stream cipher for encryption. It used either a 40-bit or 104-bit shared key, where the encryption key for individual packets was derived.
+    - The actual encryption key for each packet was computed by taking the user-supplied shared key and then joining a 24-bit initialization vector, or IV for short.
+      - It's a randomized bit of data to avoid reusing the same key. 
+    - Since these bits of data are concatenated or joined, a 40-bit shared key scheme uses a 64-bit key for encryption, and the 104-bit scheme uses 128-bit key. 
+![image](https://github.com/Andyjs789/IT-Security-Defense-against-the-digital-dark-arts/assets/123623728/0792ccd0-5633-496e-85c8-734a09590d73)
+  
+    - The shared key was entered as either 10 hexadecimal characters for 40-bit WEP or 26 hex characters for 104-bit WEP. 
+    - The key could also be specified by supplying five ASCII characters, or 13, each ASCII character representing eight bits.
+      - But this actually reduces the available key space to only valid ASCII characters instead of all possible hex values. Since this is a component of the actual key, the shared key must be exactly as many characters as appropriate for the encryption scheme. 
+  - WEP authentication originally supported two different modes: 
+    - **Open System Authentication** 
+      - Doesn't require clients to supply credentials, instead, they were allowed to authenticate and associate with the access point.
+      - The access point would begin communicating with the client encrypting data frames with the pre-shared WEP key.
+        - If the client didn't have the key or had an incorrect key, it wouldn't be able to decrypt the frames coming from the access point or AP.
+        - It also wouldn't be able to communicate back to the AP.
+    - **Shared Key Authentication** 
+      - Worked by requiring clients to authenticate through a four-step challenge response process. This basically has the AP asking the client to prove that they have the correct key.
+        - The client sends an authentication request to the AP.
+        - The AP replies with a clear text challenge a bit of randomized data that the client is supposed to encrypt using the shared WEP key.
+        - The client replies to the AP with the resulting ciphertexts from encrypting this challenge text.
+        - The AP verifies this by decrypting the response and checking it against the plain text challenge text. If they match, a positive response is sent back. 
+![image](https://github.com/Andyjs789/IT-Security-Defense-against-the-digital-dark-arts/assets/123623728/f74bdfc4-a380-4cb5-b244-1d9851fff734)  
+
+      - We're transmitting both the plaintext and the ciphertext in a way that exposes both of these messages to potential eavesdroppers. This opens the possibility for the encryption key to be recovered by the attacker.
+        - A general concept in security and encryption is to never send the plaintext and cipher text together, so that attackers can't work out the key used for encryption. 
+
+WEP's true weakness wasn't related to the authentication schemes. Its use of the RC4 stream cipher and how the IVs were used to generate encryption keys led to WEP's ultimate downfall.
+- The primary purpose of an IV is to introduce more random elements into the encryption key to avoid reusing the same one. 
+- When using a stream cipher like RC4, it's super important than an encryption key doesn't get reused. This would allow an attacker to compare two messages encrypted using the same key and recover information.
+  - But the encryption key in WEP is just made up of the shared key, which doesn't change frequently. It had 24 bits of randomized data, including the IV tacked onto the end of it. This results in only a 24-bit pool where unique encryption keys will be pulled from unused.
+- It's also important to call out that the IV is transmitted in plain text. If it were encrypted, the receiver would not be able to decrypt it.
+  - This means an attacker just has to keep track of IVs and watch for repeated ones. 
+- The actual attack that lets an attacker recover the WEP key relies on weaknesses in some IVs and how the RC4 cipher generates a key-stream used for encrypting the data payloads. 
+  - This lets the attacker reconstruct this key-stream using packets encrypted using the weak IVs.
+
+You can also take a look at open source tools that demonstrate this attack in action, like Aircrack-ng or AirSnort. They can recover a WEP key in a matter of minutes. It's terrifying to think about. 
+
+## Let's Get Rid of WEP!  
+
+**Wi-Fi Protected Access (WPA)** 
+- Designed as a short-term replacement that would be compatible with older WEP-enabled hardware with a simple firmware update. 
+  - This helped with user adoption because it didn't require the purchase of new Wi-Fi hardware.
+
+**Temporal Key Integrity Protocol** 
+- Implemented 3 new features that made it more secure than WEP. 
+  - First, a more secure key derivation method was used to more securely incorporate the IV into the per packet encryption key. 
+  - Second, a sequence counter was implemented to prevent replay attacks by rejecting out-of-order packets.
+  - Third, a 64-bit MIC or message integrity check was introduced to prevent forging, tampering, or corruption of packets. 
+- TKIP still use the RC4 cipher as the underlying encryption algorithm, but it addressed the key generation weaknesses of WEP by using a key mixing function to generate unique encryption keys per packet.
+- It also utilizes 256-bit long keys. This key mixing function incorporates the long-lived Wi-Fi passphrase with the IV. 
+- Under WPA, the pre-shared key is the Wi-Fi password you share with people when they come over and want to use your wireless network. 
+  - This is not directly used to encrypt traffic. It's used as a factor to derive the encryption key. 
+  - The passphrase is fed into the PBKDF2 or Password-Based Key Derivation Function 2 along with the Wi-Fi network's SSID as a salt. 
+HMAC-SHA1 function 4,096 times to generate a unique encryption key.
+  - The SSID salt is incorporated to help defend against rainbow table attacks. The 4,096 rounds of HMAC-SHA1 increase the computational power required for a brute force attack. 
+    - Pre-shared key can be entered through two different methods: 
+      - A 64-character hexadecimal value can be entered or the 64-character value is used as the key, which is 64 hexadecimal characters times 4 bits, which is 256 bits.
+      - Use PBKDF2 function, but only if entering ASCII characters as a passphrase. 
+        - If that's the case, the passphrase can be anywhere 8-63 characters long. You might encounter WPS in a small IT shop that uses commercial SOHO routers. It can be useful in these smaller environments to make it easier to join wireless clients to the wireless network securely, but there are security implications to having enabled that you should be aware of. 
+ 
+The Wi-Fi Alliance introduced WPS in 2006. It provides several different methods that allow our wireless client to securely join a wireless network without having to directly enter the pre-shared key. 
+WPS simplifies this by allowing for secure exchange of the SSID and pre-shared key. This is done after authenticating or exchanging data using one of the four supported methods.
+- PIN entry authentication
+  - The PIN authentication mechanism supports two modes.
+    - In one mode, the client generates a pin, which is then entered into the AP.
+    - In the other mode, the AP has a pin typically hard-coded into the firmware, which is entered into the client.
+      - The PIN authentication method uses pins that are eight digits long, but the last digit is a checksum that's computed from the first seven digits. This makes the total number of possible pins 10^7 or around 10 million possibilities.
+      - But the pin is authenticated by the AP in halves. This means the client will send the first four digits of the AP, wait for a positive or negative response, and then send the second half of the pin if the first half was correct.
+        - We're actually reducing the total possible valid pins even more and making it even easier to guess what the correct pin is. The first half of the pin, being four digits, has about 10,000 possibilities. The second half, only three digits because of the checksum value, has a maximum of only 1,000 possibilities.
+- NFC or USB
+  - The NFC and USB methods just provide a different channel to transmit the details to join the network.
+- Push-button authentication 
+  - The push button mechanism works by requiring a button to be pressed on both the AP side and the client side. 
+![image](https://github.com/Andyjs789/IT-Security-Defense-against-the-digital-dark-arts/assets/123623728/e28ff8aa-5b35-4065-85ea-1ef96be666a1)  
+
+## WPA2  
+
+**Counter Mode CBC-MAC Protocol (CCMP)** 
+- It's based on the AES cipher finally getting away from the insecure RC4 cipher.
+- A particular mode of operation for block ciphers. It allows for authenticated encryption, meaning data is kept confidential and is authenticated.
+- This is accomplished using an authenticate then encrypt mechanism. The CBC MAC Digest is computed first, then the resulting authentication code is encrypted along with the message using a block cipher.
+The key derivation process didn't change from WPA and the pre-shared key requirements are the same.
