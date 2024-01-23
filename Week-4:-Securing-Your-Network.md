@@ -170,3 +170,11 @@ Lots of popular proxy solutions support a reverse proxy configuration like HAPro
 
 # Wireless Security  
 ## WEP Encryption and Why You Shouldn't Use It  
+
+**Wired Equivalent Privacy (WEP)** 
+- The first security protocol for WIFI
+ - WEP was intended to provide privacy on par with a wired network. That means the information passed over the network should be protected from third parties eavesdropping. 
+  - Unlike wire networks, packets could be intercepted by anyone with physical proximity to the access point or client station. Without some form of encryption to protect the packets, wireless traffic would be readable by anyone nearby who wants to listen. 
+- It was discounted in 2004 for being very poor at providing confidentiality or security. 
+- WEP is OUTDATED and SHOULD not be used anymore. 
+  - 
