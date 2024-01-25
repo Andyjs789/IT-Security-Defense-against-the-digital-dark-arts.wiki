@@ -259,3 +259,50 @@ WPS simplifies this by allowing for secure exchange of the SSID and pre-shared k
 - A particular mode of operation for block ciphers. It allows for authenticated encryption, meaning data is kept confidential and is authenticated.
 - This is accomplished using an authenticate then encrypt mechanism. The CBC MAC Digest is computed first, then the resulting authentication code is encrypted along with the message using a block cipher.
 The key derivation process didn't change from WPA and the pre-shared key requirements are the same.
+
+## WPA2  
+
+WPA2 improved WPA security by implementing: 
+- **Counter Mode CBC-MAC Protocol (CCMP)** 
+  - It's based on the AES cipher, getting away from the insecure RC4. 
+  - The key derivation process didn't change from WPA and the pre-shared key requirements are the same.
+  - Counter with CBC MAC is a particular mode of operation for block ciphers. It allows for authenticated encryption, meaning data is kept confidential and is authenticated.
+    - This is accomplished using an authenticate then encrypt mechanism.
+    - The CBC MAC Digest is computed first, then the resulting authentication code is encrypted along with the message using a block cipher. 
+    - This turns a block cipher into a stream cipher by using a random seed value along with an incremental counter to create a key stream to encrypt data with. 
+      - Four way handshake process to authenticate clients:   
+        - It'll help understand how WPA2 can be broken. This process also generates the temporary encryption key that will be used to encrypt data for this client. It's designed to allow an AP to confirm that the client has the correct pairwise master key or pre-shared key in a WPA-PSK setup without disclosing the PMK.
+          - ** Pairwise Master key** 
+            - A PMK is a cryptographic key which is used to derive lower level keys. Networks based on technologies such as UMTS and WiMAX use PMK as part of their relative security procedures. 
+            - So an encryption key is derived from the PMK that's used for actual encryption and decryption of traffic between a client and AP. 
+              - This key is called PTK.
+                - **Pairwise Transient Key (PTK)** 
+                  - The PTK is generated using the PMK, AP nonce, Client nonce, AP MAC address, and Client MAC address. 
+                   - The MAC addresses of each party would be known through the packet headers already and both parties should already have the correct PMK. With this information, the PTK can be generated. This is different for every client to allow for confidentiality between clients.
+                   - PTK has 5 individual keys: 
+                    - Two keys are used for encryption and confirmation of EAPoL packets, and the encapsulating protocol carries these messages. 
+                    - Two keys are used for sending and receiving message integrity codes. 
+                    - Temporal key to use encrypt data
+                    - AP will also transmit GTK
+                      - **GroupWise Transient Key (GTK)** 
+                        - It's encrypted using the EAPoL encryption key contained in the PTK, which is used to encrypt multicast or broadcast traffic. 
+                        - Since this type of traffic must be readable by all clients connected to an AP, this GTK is shared between all clients. It's updated and re-transmitted periodically when a client disassociates the AP. 
+         - The AP which sends ANonce to the client.
+         - The client sends its ANonce to the AP.
+         - The AP sends the GTK 
+         - Client replies with an ACK. 
+![image](https://github.com/Andyjs789/IT-Security-Defense-against-the-digital-dark-arts/assets/123623728/b29045cb-c701-4d37-b140-1106b06c477c) 
+
+The WPA and WPA2 Standard, also introduced in 802.1X authentication to Wi-Fi networks. 
+- WPA2-Enterprise
+- The non-802.1X config are called either WPA2-Personal or WPA2-PSK. 
+  - The only thing different is that the AP acts as the authenticator in this case. 
+  - The back end radius is still the authentication server and the PMK is generated using components of the EAP method chosenWPA2really robust security protocol. 
+
+WPA2 is a really robust security protocol. It's built using best-in-class mechanisms to prevent attacks and ensure the confidentiality of the data it's protecting even so it's susceptible to some forms of attack.
+- It's built using best-in-class mechanisms to prevent attacks and ensure the confidentiality of the data it's protecting even so it's susceptible to some forms of attack. 
+  - The four-way authentication handshake that we covered earlier is actually susceptible to an offline brute-force attack.
+    - If an attacker can manage to capture the four-way handshake process, just four packets, they can begin guessing the pre-shared key or PMK.
+    - They can take the nonces and MAC addresses from the four-way handshake packets and computing PTKs. Since the message authentication code secret keys are included as part of the PTK, the correct PMK guess would yield a PTK that successfully validates a MIC 
+
+Because of the bulk of the computations involving computing the PMK by incorporating the password guesses with the SSIDs, it's possible to pre-compute PMKs in bulk for common SSIDs and password combinations. This reduces the computational requirements to deriving the PTK from the unique session elements. These pre-computed sets are referred to as rainbow tables, and exactly this has been done. Rainbow tables are available for download for the top 1000 most commonly seen SSIDs, and one million passwords.
