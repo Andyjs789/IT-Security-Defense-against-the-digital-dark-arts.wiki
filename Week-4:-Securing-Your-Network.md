@@ -306,3 +306,22 @@ WPA2 is a really robust security protocol. It's built using best-in-class mechan
     - They can take the nonces and MAC addresses from the four-way handshake packets and computing PTKs. Since the message authentication code secret keys are included as part of the PTK, the correct PMK guess would yield a PTK that successfully validates a MIC 
 
 Because of the bulk of the computations involving computing the PMK by incorporating the password guesses with the SSIDs, it's possible to pre-compute PMKs in bulk for common SSIDs and password combinations. This reduces the computational requirements to deriving the PTK from the unique session elements. These pre-computed sets are referred to as rainbow tables, and exactly this has been done. Rainbow tables are available for download for the top 1000 most commonly seen SSIDs, and one million passwords.
+
+## Wireless Hardening  
+
+802.1X with EAP-TLS; it offers arguably the best security available, assuming proper and secure handling of the PKI aspects of it. But this option also requires a ton of added complexity and overhead. 
+- This is because it requires the use of a radius server and an additional authentication back-end at a minimum. 
+  - If EAP-TLS is implemented, then all the public key infrastructure components will also be necessary.
+    - This adds even more complexity and management overhead. Not only do you have to securely deploy PKI on the back-end first certificate management, but a system must be in place to sign the client certificates.
+  -  You also have to distribute them to each client that would be authenticating to the network.
+- This is usually more overhead than many companies are willing to take on because of the security versus convenience trade-off involved. 
+
+If companies deem 802.1X is too complicated for a company, they will use WAP2 with AES/CCMP mode. 
+- To protect against brute force or rainbow table attacks, we should take some steps to raise the computational bar. 
+- A long and complex passphrase that wouldn't be found in a dictionary would increase the amount of time and resources and attacker would need to break the passphrase.
+- Changing the SSID to something uncommon and unique would also make rainbow tables attack less likely. 
+
+When using a long and complex Wi-Fi password, you might be tempted to use WPS to join clients to the network. But we saw earlier that this might not be a good idea from a security perspective.
+
+If your company values security over convenience, you should make sure that WPS isn't enabled on your APs.
+You might want to also verify the feature is actually disabled using a tool like Wash, which scans and enumerates APs that have WPS enabled.
