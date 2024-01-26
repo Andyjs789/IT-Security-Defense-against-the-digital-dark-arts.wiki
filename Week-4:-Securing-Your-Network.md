@@ -258,9 +258,7 @@ WPS simplifies this by allowing for secure exchange of the SSID and pre-shared k
 - It's based on the AES cipher finally getting away from the insecure RC4 cipher.
 - A particular mode of operation for block ciphers. It allows for authenticated encryption, meaning data is kept confidential and is authenticated.
 - This is accomplished using an authenticate then encrypt mechanism. The CBC MAC Digest is computed first, then the resulting authentication code is encrypted along with the message using a block cipher.
-The key derivation process didn't change from WPA and the pre-shared key requirements are the same.
-
-## WPA2  
+The key derivation process didn't change from WPA and the pre-shared key requirements are the same. 
 
 WPA2 improved WPA security by implementing: 
 - **Counter Mode CBC-MAC Protocol (CCMP)** 
