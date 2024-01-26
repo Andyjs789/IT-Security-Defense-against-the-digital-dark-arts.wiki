@@ -322,4 +322,46 @@ If companies deem 802.1X is too complicated for a company, they will use WAP2 wi
 When using a long and complex Wi-Fi password, you might be tempted to use WPS to join clients to the network. But we saw earlier that this might not be a good idea from a security perspective.
 
 If your company values security over convenience, you should make sure that WPS isn't enabled on your APs.
-You might want to also verify the feature is actually disabled using a tool like Wash, which scans and enumerates APs that have WPS enabled.
+You might want to also verify the feature is actually disabled using a tool like Wash, which scans and enumerates APs that have WPS enabled. 
+
+# Network Monitoring  
+## Sniffing the Network  
+
+**Packet Sniffing (Packet Capture)** 
+- The process of intercepting network packets in their entirety for analysis. 
+
+By default network interfaces and the networking software stack on an OS are going to behave like a well mannered interface.
+- It will only be accepting and processing packets that are addressed to its specific interface address usually identified by a mac address.
+  - If a packet with a different destination address is encountered the interface will drop the packet. 
+- If we wanted to capture all packets that an interface is able to see, such as when we're monitoring all network traffic on a network segment, this behavior would be very painful for us. 
+- To override this, we can place the interface into promiscuous mode. 
+  - **Promiscuous Mode** 
+    - This is a special mode for ethernet network interfaces that basically says give me all the packets. Instead of only accepting and handling packets destined for its address, it will now accept and process any packet that it sees. 
+      - For this to be possible, an admin or root privileges are needed to place an interface into promiscuous mode. 
+
+Another super important thing to consider when you perform packet captures is whether you have access to the traffic you like to capture and monitor. 
+
+EX: Let's say you wanted to analyze all traffic between hosts connected to a switch and your machine is also connected to a port on this switch. What traffic would you be able to see in this case? 
+![image](https://github.com/Andyjs789/IT-Security-Defense-against-the-digital-dark-arts/assets/123623728/497845cf-d5fb-4869-aa55-078032b4cbdc)  
+
+- Because this is a switch the only traffic you'd be able to capture would be traffic from your host or destined for your host. 
+- If the packets aren't going to be sent to your interface in the first place, promiscuous mode won't help you see them.
+- But if your machine was inserted between the uplink port of the switch and the uplink device further upstream now you'd have access to all packets in and out of that local network segment. 
+- **Port Mirroring** 
+  - Allows the switch to take all packets from a specified port, port range or the entire VLAN and mirror the packets to a specified switch port.
+  - This lets you gain access to all packets passing on a switch in a more convenient and secure way. 
+- You can insert a hub into the topology with the device or devices you'd like to monitor traffic on connected to the hub and our monitoring machine.
+  - Hubs are a quick and dirty way of getting packets mirrored to your capture interface. 
+  - They have drawbacks though like reduced throughput and the potential for introducing collisions. 
+
+
+If you capture packets from a wireless network, the process is slightly different. Promiscuous mode applied to a wireless device would allow the wireless client to process and receive packets from the network it's associated with destined for other clients. 
+- But if we wanted to capture and analyze all wireless traffic that we're able to receive in the immediate area, we can place our wireless interface into a mode called monitor mode. 
+  - **Monitor Mode** 
+    - Allows us to scan across channels to see all wireless traffic being sent by APs and clients. 
+      - It doesn't matter what networks they're intended for and it wouldn't require the client device to be associated or connected to any wireless network.
+  - To capture wireless traffic all you need is an interface placed into monitor mode. Just like enabling promiscuous mode this can be done with a simple command, but usually the tools used for wireless packet captures can handle the enabling and disabling of the mode for you. 
+  - You need to be near enough to the AP and client to receive a signal, and then you can begin capturing traffic right out of the air. 
+
+## Wireshark and tcpdump   
+
