@@ -365,3 +365,48 @@ If you capture packets from a wireless network, the process is slightly differen
 
 ## Wireshark and tcpdump   
 
+**Tcpdump** 
+- A lightweight command line-based utility that you can use to capture and analyze packets.
+- Uses the open-source libpcap library
+- Tcpdump also supports writing packet captures to a file for later analysis, sharing or replaying traffic; supports reading packet captures back from a file. 
+- It converts key information from layers 3 and up into human-readable formats.
+- Then it prints information about each packet to standard out or directly into your terminal. 
+- It does things like converting the source and destination IP addresses into the dotted quad format we're most used to and it shows the port numbers being used by the communications.  
+
+![image](https://github.com/Andyjs789/IT-Security-Defense-against-the-digital-dark-arts/assets/123623728/ad6d196e-d956-4376-be38-e2c94af635ec)  
+- It's a timestamp that represents when the packet on this line was processed by the kernel in local time. 
+- The Layer 3 protocol is identified. In this case, it's IPV4. 
+![image](https://github.com/Andyjs789/IT-Security-Defense-against-the-digital-dark-arts/assets/123623728/d4f2fb18-7ca5-4a18-8e1b-71265d70ac0c)  
+- After this, the connection quad is shown. This is the source address, source port, destination address, and destination port.
+- Next the TCP flags and the TCP sequence number are set on the packet, if there are any.
+- This is followed by the act number, TCP window size, then TCP options if there are any set. 
+- Lastly, we have payload size and bytes. 
+
+Tcpdump by default will attempt to resolve host addresses to host names. It will also replace port numbers with commonly associated services that use these ports.
+- You can override this behavior with the -n flag. 
+
+It's also possible to view the actual raw data that makes up the packet.
+- -x
+
+Remember that packets are just collections of data or groupings of ones and zeros. They represent information depending on the values of this data and where they appear in the data stream.
+
+**Wireshark** 
+- A network protocol analyzer, or an application that captures packets from a network connection, such as from your computer to your home office or the internet. A lot more powerful than Tcpdump. 
+- Can decode encrypted payloads if the encryption key is known, it can identify and extract data payloads from file transfers through protocols like SMB or HTTP.  
+- Can decode encrypted payloads if the encryption key is known, it can identify and extract data payloads from file transfers through protocols like SMB or HTTP. 
+- Wireshark's understanding of application level protocols even extends to its filter strings. This allows filter rules like finding HTTP requests with specific strings in the URL, which would look like: http.request.uri matches q=wireshark. 
+  - That filter string would locate packets in our capture and that contain a URL request that has the specified string within it.
+    - In this case, it would match a query perimeter from a URL searching for Wireshark. While this could be done using Tcpdump, it's much easier using Wireshark. 
+- Wireshark Interface: 
+
+![image](https://github.com/Andyjs789/IT-Security-Defense-against-the-digital-dark-arts/assets/123623728/5506463f-9c5d-4e37-849a-731e4cb6c296)  
+- Separated into 3 parts 
+  - List of packets up top
+  - Layered representation of a selected packet from the list in the middle
+  - The X and ASCII representation of the selected packet are at the bottom. 
+
+
+
+
+
+
