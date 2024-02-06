@@ -404,9 +404,111 @@ Remember that packets are just collections of data or groupings of ones and zero
   - List of packets up top
   - Layered representation of a selected packet from the list in the middle
   - The X and ASCII representation of the selected packet are at the bottom. 
+  - The packet list view is color-coded to distinguish between different types of traffic in the capture. The color-coded is user configurable.
+    - Green is for TCP packets
+    - Light Blue for UDP traffic
+    - Dark Blue for DNS traffic
+    - Black also highlights problematic TCP packets
+      - Out-of-order or repeated packets. 
+  - Above the packet list pane is a display filter box which allows complex filtration of packets to be shown.
+    - This is different from capture filters which follows the libpcap standard along with Tcpdump. Wireshark's understanding of protocols allows filtering by protocols along with their specific fields. 
+      - Over 2,000 protocols supported by Wireshark
+  - Can follow TCP stream or sessions. 
+    - This lets you quickly reassemble and view both sides of the TCP session so you can easily view the full two-way exchange of information between parties. 
+  - Other neat features of Wireshark is:
+    - Its ability to decode WPA and WEP encrypted wireless packets if the passphrase is known.
+    - It's able to view Bluetooth traffic with the right hardware, along with USB traffic in other protocols like Zigbee. 
+    - It also supports file carving or extracting data payloads from files transferred over unencrypted protocols like HTTP file transfers or FTP.
+    - It's able to extract audio streams from unencrypted VOIP traffic. 
 
+Like logs analysis, traffic analysis is also an important part of network security. 
+- Traffic analysis is done using packet captures and packet analysis. 
+- Traffic on a network is basically a flow of packets. Now being able to capture and inspect those packets is important to understanding what type of traffic is flowing on our networks that we'd like to protect. 
 
+## Intrusion Detection/Prevention Systems  
 
+**Intrusion Detection and Prevention Systems (IDS/IPS)** 
+- IDS or IPS systems operate by monitoring network traffic and analyzing it.
+- They look for matching behavior or characteristics that would indicate malicious traffic. 
+- The difference between IDS and IPS
+  - IDS is only a detection system. 
+    - It won't take action to block or prevent an attack when one is detected, it only logs and alerts. 
+  - IPS can adjust firewall rules on the fly to block or drop the malicious traffic when it's detected. 
+- IPS and IDS systems can either be host-based or network-based 
+  - For Network Intrusion: 
+    - **Network Intrusion Detection System (NIDS)** 
+      - The detection system would be deployed somewhere on a network where it can monitor traffic for a network segment or subnet.
+      - NID systems are meant to detect and alert on potential malicious activity coming from within the network.
+      - NID systems resemble firewalls in a lot of ways. 
+        - But a firewall is designed to prevent intrusions by blocking potentially malicious traffic coming from outside and enforce Ackles between networks. 
+          - Firewalls only have visibility of traffic flowing between networks they're set up to protect. They generally wouldn't have visibility of traffic between hosts inside the network.
+  - For Host-Based Intrusion: 
+    - A host-based intrusion detection system would be a software deployed on a host that monitors traffic to and from that host only.  
+![image](https://github.com/Andyjs789/IT-Security-Defense-against-the-digital-dark-arts/assets/123623728/e5e96f0e-06ea-448f-bece-770b1ea6c717)  
 
+      - The location of the NIDS must be considered carefully When you deploy a system. 
+        - It needs to be located in the network topology in a way that it has access to the traffic we'd like to monitor 
+        - A good way that you can get access to network traffic is using the port mirroring functionality found in many enterprise switches. 
+          - This allows all packets on a port, port range or entire VLAN to be mirrored to another port where our NIDS hosts would be connected.
+            - With this configuration, our NIDS machine would be able to see all packets flowing in and out of hosts on the switch segment.
+              - This lets us monitor host-to-host communications and traffic from hosts to external networks like the Internet. 
+              - The NIDS host would analyze this traffic by enabling promiscuous mode on the analysis port. 
+                - This is the network interface that's connected to the mirror port on a switch. 
+            - Since this interface is used for receiving mirrored packets from the network we'd like to monitor, a NIDS host must have at least two network interfaces.
+              - One for monitoring and analysis
+              - One for connecting to our network for management and administrative purposes. 
+      - Placement of a NIP system or network intrusion prevention system, would differ from a NID system. 
+        - **Network Intrusion Prevention System (NIP)** 
+          - NIPS is inline (between the firewall and rest of the network) and takes proactive action based on the set of rules provided to it. 
+          - Placement of a NIP system or network intrusion prevention system, would differ from a NID system. This is because of a prevention system being able to take action against a suspected malicious traffic.
+            - In order for a NIPS device to block or job traffic from a detected threat, it must be placed in line with the traffic being monitored. This means that the traffic that's being monitored must pass through the NIPS device. 
+              - If it wasn't the case, the NIPS host wouldn't be able to take action on suspected traffic. 
 
+A NIDS device is a passive observer that only watches the traffic and sends an alert if it sees something. This is unlike a NIPS device, which not only monitors traffic, but can take action on the traffic it's monitoring usually by blocking or dropping the traffic.
 
+The detection of threats or malicious traffic is usually handled through signature-based detection. Similar to how antivirus software detects malware.
+- **Signature**
+  - Unique characteristics of known malicious traffic.
+  - They might be specific sequences of packets or packets with certain values encoded in the specific header field.
+  - But similar to antivirus, less common or targeted attacks might not be detected by a signature-based system, since there might not be signatures developed for these cases.
+  - It's also possible to create custom rules to match traffic that might be considered suspicious but not necessarily malicious. 
+    - If the traffic is found to be malicious, a signature can be developed from the traffic and incorporated into the system. 
+  - NID detecting something malicious?
+    - The NID system would log the detection event along with a full packet capture of the malicious traffic.
+    - An alert would also usually be triggered to notify the investigating team to look into the detected traffic.
+  
+## Reading: Unified Threat Management (UTM)  
+
+**Unified Threat Management (UTM)** 
+- Refers to when multiple security features or services are combined into a single device within your network. Using UTM, your network's users are protected with several different features, including antivirus, content filtering, email and web filtering, anti-spam, and more.
+- UTM simplifies the configuration and enforcement of security controls and policies, saving time and resources. Security event logs and reporting are also centralized and simplified to provide a holistic view of network security events.
+- **UTM hardware and software options:**
+  - Stand-alone UTM network appliance
+  - Set of UTM networked appliances or devices
+  - UTM server software application(s)
+- **Extent of UTM protection options:** 
+  - Single host
+  - Entire network
+- **UTM security service and tool options can include:** 
+  - **Firewall:** Can be the first line of defense in catching phishing attacks, spam, viruses, malware, and other potential threats that attempt to access an organization’s network. Firewalls can be hardware devices or software applications. Firewalls filter and inspect packets of data attempting to enter and exit a managed network. Rules can be configured to permit or prevent certain types of packets from entering the network. 
+  - **Intrusion detection system (IDS):** Passively monitors packets of data and network traffic for unusual patterns that could indicate an attack. IDS devices can monitor entire networks (NIDS) or just a single host (HIDS). IDS identifies, logs, and alerts IT Support about suspicious traffic. However, IDS does not prevent an attack from occurring. This system gives IT Support professionals the opportunity to inspect flagged events to determine how to handle the threat on a case by case basis.   
+  - **Intrusion prevention system (IPS):** Actively monitors packets and network traffic for potential malicious attacks. IPS systems can be configured to automatically block attacks or to allow manual interventions. IPS devices can monitor entire networks (NIPS) or just a single host (HIPS).
+  - **Antivirus software:** Uses a signature database to obtain the profiles of malicious files, such as spyware, Trojans, malware, worms, and more. The antivirus software monitors the organization’s network and systems for these virus signatures. Once identified, the software will block, quarantine, or destroy them.
+  - **Anti-malware software:** Scans information streams for known malicious malware signatures and blocks threats. Additionally, anti-malware software can use heuristic analysis to detect novel malware threats by identifying key behaviors and characteristics. The software can also use sandboxing to isolate suspicious files. 
+  - **Spam gateway:** Filters, identifies, and quarantines spam email. Spam gateways are network servers that use Domain Name Server (DNS) management tools to protect against spam.
+  - **Web and content filters:** Block user access to risky and malicious websites. When a user attempts to access an unauthorized or suspicious website using a browser, the UTM web filter can prevent the website from loading. The filter can also be customized to block certain types of websites or specific URLs, like social media or other websites that might be a distraction in the workplace. 
+  - **Data leak/loss prevention (DLP):** Monitors outgoing network traffic for personal, sensitive, and confidential data. DLP includes a verification system to determine if the external data transfer is authorized or malicious, and can block unauthorized attempts.  
+  - **Virtual Private Network (VPN):** Encrypts data and creates a private “tunnel” to safely transmit the data through a public network. 
+- **Stream-based vs. proxy-based UTM inspections**
+  - UTM solutions offers two methods for inspecting packets in UTM firewalls, IPS, IDS, and VPNs:
+    - **Stream-based inspection (flow-based inspection):**
+      - UTM devices inspects data samples from packets for malicious content and threats as the packets flow through the device in a stream of data. This process minimizes the duration of the security inspection, which keeps network data flowing at a faster rate than a proxy-based inspection.  
+    - **Proxy-based inspection:**
+      - A UTM network appliance works as a proxy server for the flow of network traffic. The UTM appliance intercepts packets and uses them to reconstruct files. Then the UTM device will analyze the file for threats before allowing the file to continue on to its intended destination. Although this security screening process is more thorough than the stream-based inspection technique, proxy-based inspections are slower in the transmission of data.
+**Benefits of using UTM** 
+- UTM can be cost-effective: Reduces the time and resources needed to manage multiple stand-alone security tools. Purchasing a suite of integrated tools may also be less expensive than buying each tool separately. 
+- UTM is flexible and adaptable: Offers flexible solutions and options for security management. The security services and tools in a UTM can be implemented in any combination that is appropriate for each network environment.
+- UTM offers integrated and centralized management: Consolidates multiple security tools into a central management console. This simplifies monitoring and addressing security threats, as well as streamlines the management of  updates to the UTM components. The central management feature also helps IT Support staff identify and stop the full extent of an attack across an entire network. 
+**Risks of using UTM**
+- UTM can become a single point of failure in a network security attack: If an attack disables an entire UTM solution, there would be no other backup security services or tools to stop that attack. One of the core principles of information systems management is to design and implement redundant, backup, and failover systems. When one element of an IT system is attacked or experiences a failure, there should always be a backup or parallel system to replace it. 
+- UTM might be a waste of resources for small businesses: Small businesses may not need a robust security solution like UTM. The time and money needed to purchase, implement, and manage a complex UTM system may not provide a significant return on security benefits for a smaller network. Cybercriminals are more likely to attack larger targets.
