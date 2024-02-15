@@ -14,3 +14,145 @@ Main factor is to keep the attack surface as small as possible.
 - There are lots of approaches you can use as an IT support specialist to reduce attack surfaces, all of them boiled down to simplifying systems and services. 
   - The less complex something is, the less likely there will be undetected flaws. 
     - Make sure to disable any extra services or protocols, if they're not totally necessary. They are just extra avenues for an attacker to get through. 
+
+Another way to keep things simple is to reduce your software deployments.
+-  Instead of having five different software solutions to accomplish five separate tasks, replace them with one unified solution. 
+  - That one solution should require less complex code which reduces the number of potential vulnerabilities. 
+- You're not only reducing the number of ways an attacker can get in, but you're also minimizing the amount of code that's active. 
+
+Lots of consumer operating systems ship a bunch of default services and software enabled right out of the box, that you probably won't be using in an enterprise network or environment. 
+
+## Host-Based Firewall  
+
+**Host-Based Firewall** 
+- They protect individual hosts from being compromised when they're used in untrusted, and potentially malicious environments. 
+- Our network-based firewall has a duty to protect our internal network by filtering traffic in and out of it. 
+  - While the host-based firewall on each individual host, protects that one machine. 
+- A host-based firewall plays a big part in reducing what's accessible to an outside attacker.
+  - It provides flexibility while only permitting connections to selective services on a given host from specific networks or IP ranges.
+    - This ability to restrict connections from certain origins, is usually used to implement a highly secure host to network.
+    - From there, access to critical or sensitive systems or infrastructure is permitted. 
+  - **Bastion Host**
+    - A bastion host is a server used to manage access to an internal or private network from an external network - sometimes called a jump box or jump server. Because bastion hosts often sit on the Internet, they typically run a minimum amount of services in order to reduce their attack surface. 
+    - They can also be used as a gateway or access portal into more sensitive services like core authentication servers or domain controllers. 
+    - Applications that are allowed to be installed and run on these hosts, would also be restricted to those that are strictly necessary since these machines have one specific purpose.
+- There's an important thing for you to consider when it comes to host-based firewalls, especially for clients systems like laptops.
+  - If the users of the system have administrative rights than they have the ability to change firewall rules and configurations.
+
+## Logging and Auditing  
+
+- Authentication server would log every authentication attempt whether it's successful or not.
+- A firewall would log traffic that matches rules with details like source and destination addresses and ports being used.
+
+**Security Information and Event Management Systems (SIEMS)** 
+- A centralized log server
+- A SIEM system gets logs from a bunch of other systems. It consolidates the logs from all different places and places it in one centralized location. 
+  - **Normalization** 
+    - This is the process of taking log data in different formats and converting it into a standardized format that's consistent with a defined log structure. 
+- There are lots of important fields to capture and log entries like timestamp, the event or error code, the service or application being logged. The user or system account associated with the event and the devices involved in the event. 
+  - **Timestamps:** 
+    -  Important to understand when an event occurred. 
+  - **Source and Destination Addresses** 
+    - Will tell us who was talking to whom
+  - **Application Logs**
+    - Can get useful information from the logged in user associated with the vent and from what client they used. 
+![image](https://github.com/Andyjs789/IT-Security-Defense-against-the-digital-dark-arts/assets/123623728/57bc0802-c8f9-400d-821b-e5b18d360b8e)  
+
+- **Security Benefits** 
+  - Logs are usually targeted by attackers after a breach so that they can cover their tracks.
+    - By having critical systems send logs to remote logging server that's locked down, the details of a breach should still be logged. A forensics team will be able to reconstruct the events that led to the compromise.
+  - Once logs are centralized and standardized you can write automated alerting based on rules.
+    - Maybe you'll want to define an alert rule for repeated unsuccessful attempts to authenticate to a critical authentication server. Lots of SIEM solutions also offer handy dashboards to help analysts visualize this data. 
+  - Now it doesn't matter if you're using a SIEM solution or writing your own. It can be useful to break down things like commonly used protocols in the network. Quickly see the top talkers in the network and view reported errors over time to reveal patterns.
+  - Your log storage needs will vary based on the amount of systems being logged, the amount of detail logs and the rate at which logs are created; how long you want or need to keep logs around will also really influence the storage requirements for a log server. 
+    - Some examples of logging servers and SIEM solutions are the open source, rsyslog, Splunk Enterprise Security, IBM Security Qradar and RSA Security Analytics.
+
+## Windows Defender Guide  
+
+**Microsoft Defender Services** 
+
+Defender provides enterprise-wide security through an integrated suite of tools. It offers tools to prevent attacks, detect threats, investigate security breaches, and coordinate effective response strategies. The Defender portal also offers an action center for monitoring incidents and alerts, as well as for threat hunting and analytics. 
+- **Defender for Endpoint:** 
+  - Protects network endpoints including servers, workstations, mobile devices, and IoT devices. Provides preventative safeguards, breach detections, automated analyses, and threat response services. 
+- **Defender Vulnerability Management:** 
+  - Protects assets including, hardware, software, licenses, networks, and data. Provides asset inventory, vulnerability discovery, configuration assessment, risk-based prioritization, and remediation tools.
+- **Defender for Office 365:** 
+  - Protects Microsoft 365 (formerly Office 365), including Exchange, Outlook, files, and attachments. Guards against malicious threats entering from email messages, links (URLs), and collaboration tools.
+- **Defender for Identity:** 
+  - Protects user identities and credentials. Detects, identifies, and investigates advanced threats, compromised identities, and malicious actions performed using stolen user identities or by internal threats. 
+- **Azure Active Directory Identity Protection:** 
+  - Protects cloud-based identities in Azure by automating detection and resolutions for identity risks.
+- **Defender for Cloud Apps:** 
+  - Protects cloud applications by providing deep visibility searches, robust data controls, and advanced threat protection. 
+
+**Using Microsoft Defender** 
+
+- **Identities:** 
+  - Monitor user identities for suspicious or risky behaviors. 
+- **Data:** 
+  - Track user activity that is risky to data security.
+- **Devices:** 
+  - See alerts, breach activity, and other threats on devices connected to the organization’s network.
+- **Apps:**
+  - Observe how cloud apps are being used in your organization.
+- **Incidents:** 
+  - Review attacks through compiled comprehensive incident data.
+- **Alerts:** 
+  - View alerts compiled from across the Microsoft 365 suite.
+- **Advanced hunting:** 
+  - Scan for suspicious files, malware, and risky activities.
+- **Threat Analytics:** 
+  - View information about current cybersecurity threats.
+- **Secure score:**   
+  - Get a calculated score for your security configuration and recommendations on how to improve your score.
+- **Learning hub:** 
+  - Easily access Microsoft 365 security tutorials and other learning materials.
+- **Reports:** 
+  - Obtain information to help you better protect your organization. 
+
+**Microsoft Defender in Action** 
+
+- **phishing attempt enters through email:**    
+  - An employee in an organization receives an email from a business that appears to be legitimate, like a bank. The email might claim that there is a problem with the employee’s account and that they must click on a given link to resolve the problem. However, the phishing email actually contains a link to a malicious website that a cybercriminal disguised to look like a real bank. If the employee clicks on the link to view the website, the site requests that the user enter their account credentials or other sensitive information. This information is then transmitted to the cybercriminal. 
+  - **Microsoft Defender for Office 365:**    
+    - Detects the emailed phishing scam by monitoring Exchange and Outlook. Both the employee and the IT Support team are alerted about this attempted phishing attack.
+- **Malware enters through social media:**    
+  - An employee clicks on an enticing link posted on their favorite social media app. The link triggers an automatic download of a malware file to the employee’s laptop.
+  - **Microsoft Defender for Endpoint:**   
+    - Monitors the employee’s laptop for suspicious malware signatures. Upon detecting the malware, Defender for Endpoint alerts the employee and the organization’s IT Support team about the malware and discloses its endpoint location.
+- **A cybercriminal intercepts an employee’s work login credentials:**    
+  - An employee accesses their work account using their laptop and an open Wi-Fi access point in a busy coffee shop. A cybercriminal is in the same coffee shop to intercept and collect unprotected information flowing through the open Wi-Fi access point. The cybercriminal obtains the employee’s user account credentials and uses them to hijack the employee’s work account. The cybercriminal then begins a malicious attack on the employer’s network.  
+  - **Microsoft Defender for Identity**    
+    - Can detect the sudden change in activity on the employee’s user account. Defender for Identity alerts the employee and the IT Support team about the compromised user identity.
+- **A virus enters a cloud drive through a file upload:**    
+  - An employee unknowingly uploads an file that is infected with a virus to their work cloud storage drive. When the employee opens the file from the cloud drive, the virus is activated and begins changing the security settings on the other files in the employees cloud drive. 
+  - **Microsoft Defender for Cloud Apps**    
+    - Detects the unusual pattern of activity and alerts the employee and IT Support team of the suspicious activity in the cloud account. 
+
+**User Account Control (UAC)** 
+- User Account Control (UAC) allows IT administrators to create standard user accounts with limited access rights and privileges for end users.
+  - This configuration can prevent users from installing unauthorized programs, changing system settings, tampering with firewalls, and more. 
+- In order to perform these types of tasks, administrator credentials must be provided. 
+  - For less restrictive controls, UAC provides the option to grant end users local administrative privileges for approved activities that require administrative privileges. 
+- For more restrictive controls, UAC can require global administrator credentials be entered for each and every administrative change the user attempts to make.
+
+## Antimalware Protection  
+
+Lots of unprotected systems would be compromised in a matter of minutes if directly connected to the Internet without any safeguards or protections in place.
+
+Antivirus software is signature-based.
+- This means that it has a database of signatures that identify known malware like the unique file hash of a malicious binary or the file associated with an infection. 
+- Or it could be the network traffic characteristics that malware uses to communicate with a command and control server. 
+- Antivirus software will monitor and analyze things like new files being created or being modified on the system in order to watch for any behavior that matches a known malware signature.
+- Some signatures might only be able to detect the malware after the infection has occurred. In that case, it may attempt to quarantine the infected files. If that's not possible, it'll just log and alert the detection event at a high level. 
+- Two issues with antivirus software: 
+  - They depend on antivirus signatures distributed by the antivirus software vendor.
+  - They depend on the antivirus vendor discovering new malware and writing new signatures for newly discovered threats. 
+    - Until they write new signatures, your information is at risk from new emerging malware. 
+- Antivirus is designed to protect the system, but they are an additional attack surface as well. 
+  - It takes arbitrary and potentially malicious binaries as input and performs various operations on them. Because of this, there are a lot of complex code where very serious bugs could exist. 
+How to protect yourself from the future?
+- **Binary Whitelisting** 
+  - Operates off a white list. 
+  - It's a list of known good and trusted software and only things that are on the list are permitted to run. 
+  - This would only allow the trusted 
