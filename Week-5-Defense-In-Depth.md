@@ -155,4 +155,9 @@ How to protect yourself from the future?
 - **Binary Whitelisting** 
   - Operates off a white list. 
   - It's a list of known good and trusted software and only things that are on the list are permitted to run. 
-  - This would only allow the trusted 
+    - Therefore, you only run what you have already permitted to be safe and nothing else. 
+  - This only applies to executable binaries, not arbitrary files like PDF documents or Text files. 
+
+## Disk Encryption  
+
+- 
