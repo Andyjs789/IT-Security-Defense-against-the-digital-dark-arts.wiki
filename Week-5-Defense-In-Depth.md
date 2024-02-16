@@ -160,4 +160,40 @@ How to protect yourself from the future?
 
 ## Disk Encryption  
 
-- 
+**Full-Disk Encryption (FDE)**  
+- Works by automatically converting data on a hard drive into a form that cannot be understood by anyone who doesn't have the key to "undo" the conversation. 
+- Systems with their entire hard drive's encrypted are resilient against data theft. They'll prevent an attacker from stealing potentially confidential information from a hard drive that's been stolen or lost. 
+  - Without also knowing the encryption password or having access to the encryption key the data on the hard drive is meaningless and useless.
+    - This is a very important security mechanism to deploy for more mobile devices like laptops, cell phones and tablets. But it's also recommended for desktops and servers to since disk encryption not only provides confidentiality but also integrity. 
+      - This means that an attacker with physical access to a system can't replace system files with malicious ones or install malware. Having the disk fully encrypted protects from data theft and unauthorized tampering even if an attacker has physical access to the disk.
+![image](https://github.com/Andyjs789/IT-Security-Defense-against-the-digital-dark-arts/assets/123623728/567c9d54-dc98-43f1-bc65-98111a8afffc)  
+
+In order for the system to boot up if it has an FDE, there are critical files that must be available before the primary disk can be unlocked. Because of this all FDE setups have an unencrypted partition on the disk which holds these critical boot files. 
+- Examples: Kernel and Bootloader 
+  - These files are vulnerable but to access them would take a lot of time and resources. 
+    - To protect against this attack there is Secure booting protocol 
+      - **Secure Boot** 
+        - Uses public key cryptography to secure these encrypted elements of the boot process. It does this by integrated code signing and verification of the boot files. 
+        - Secure boot is configured with **Platform Key** 
+          - The public key corresponding to the private key used to sign the boot files. This platform key is written to firmware and is used at boot time to verify the signature of the boot files. 
+        - This way a secure boot protects against physical tampering with the unencrypted boot partition. 
+        - There are first party full disk encryption solutions from *Microsoft and Apple*
+          - Bit Locker and FileVault Two
+        - *Linux* 
+          - DM Crypt Package 
+
+Full disk encryption schemes rely on a secret key for actual encryption and decryption operations. 
+- They password protect access to this key and in some cases the actual encryption key is used to derive a user key which is then used to encrypt the master key. 
+  - If the encryption key needs to be changed, the user key can be swapped out without requiring a full decryption and re-encryption of the data being protected.
+- Password protecting the key works by requiring the user entry pass phrase to unlock the encryption key. 
+  - When you implement a full disk encryption solution at scale, it's super important to think about how to handle cases where passwords are forgotten.  
+  - If the pass phrase is forgotten then it becomes unrecoverable. 
+    - This is why lots of enterprise disk encryption solutions have a key escrow functionality.
+      - **Key Escrow Functionality** 
+        - Allows the encryption key to be securely stored for later retrieval by an authorized party. 
+          - Usually a separate key or pass phrase 
+
+**File-Based Encryption or Home Directory Encryption**
+- Where ONLY SOME files or folders are encrypted and not the entire disk. While file based encryption is a little more convenient, it's less protected against physical attacks.- Only guarantees confidentiality and integrity of files protected by encryption. 
+- When the whole disk isn't encrypted, it's possible to remotely reboot a machine without being locked out.
+- If you reboot a full disk encrypted machine, the disk unlock password must be entered before the machine finishes booting and is reachable over the network again. 
