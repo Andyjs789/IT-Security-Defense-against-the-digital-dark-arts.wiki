@@ -257,4 +257,53 @@ Browser settings can be configured for additional safety.
 - Clear browsing data and cache
 - Use Private-browsing mode
 - Sign-in/browser data synchronization
-- Use AD blocker
+- Use AD blocker 
+
+## Application Policies  
+
+Common recommendation or even a requirement is to only support or require the latest version of a piece of software. 
+- From the **IT** support perspective, this is important because software updates were often fix issues that someone may be encountering
+- From the **Security** side of things, making sure the latest version of the software will ensure that all security patches have been applied, and the most secure version is in use. 
+
+It's generally a good idea to disallow *risky classes* of software by policy. 
+- Such as file sharing software and pirating related software. 
+
+Remember, the name of the game is to minimize attack surfaces. Each piece of software that accomplishes the same thing represents a different set of potential attack surfaces that could have a vulnerability lurking inside. 
+- Helping your users accomplish tasks by recommending or supporting specific software makes for a more secure environment.  
+
+Browser extensions or add-ons; Since a lot of workflows live exclusively within the web browser now, they represent a potential vector for malware that often gets overlooked. Extensions that require full access to websites visited can be risky, since the extension developer has the power to modify pages visited. 
+- Some extensions may even send user input to a remote server. This could potentially leak confidential information. 
+
+# MODULE 5 GLOSSARY  
+
+- **Antivirus software: It monitors and analyze things like new files being created or being modified on the system in order to watch for any behavior that matches a known malware signature
+
+- **Application policies: Defines boundaries of what applications are permitted or not, but they also help educate folks on how to use software more securely
+
+- **Attack surface:** It's the sum of all the different attack vectors in a given system
+
+- **Attack vector:** Method or mechanism by which an attacker or malware gains access to a network or system
+
+- **Bastion hosts or networks:** A server used to provide access to a private network from an external network 
+
+- **Binary whitelisting software:** It's a list of known good and trusted software and only things that are on the list are permitted to run
+
+- **Defense in depth:** The concept of having multiple overlapping systems of defense to protect IT systems
+
+- **File-based encryption:** Guarantees confidentiality and integrity of files protected by encryption
+
+- **Full disk encryption (FDE):** It is the practice of encrypting the entire drive in the system
+
+- **Host-based firewalls:** Protects individual hosts from being compromised when they're used in untrusted and potentially malicious environments
+
+- **Key escrow:** Allows encryption key to be securely stored for later retrieval by an authorized party
+
+- **Normalization:** It's the process of taking log data in different formats and converting it into a standardized format that's consistent with a defined log structure
+
+- **Platform key:** It's the public key corresponding to the private key used to sign the boot files
+
+- **Secure boot protocol:** It uses public key cryptography to secure the encrypted elements of the boot process
+
+- **Security information and event management systems (SIEMS):** Form of centralized logging for security administration purposes
+
+- **Software signing certificate:** Trust mechanism where a software vendor can cryptographically sign binaries they distribute using a private key
