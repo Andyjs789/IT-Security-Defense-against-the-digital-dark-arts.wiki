@@ -39,4 +39,55 @@ that the payment information isn't stored beyond the time it's required.
       - This requirement addresses why we need to have well-established security policies. They help govern and regulate user behavior when it comes to information security aspects.
       - It's important to call out that this requirement mentions that the policies should be for all personnel. The responsibility of information security isn't only on the security teams. Every member of an organization is responsible for information security. 
 
-## 
+## Measuring and Assessing Risk  
+
+Security is all about determining risks or exposure, understanding the likelihood of attacks, and designing defenses around these risks to minimize the impact of an attack.
+
+Security risk assessment starts with **Threat Modeling**.
+- We identify likely threats to our systems, then we assign them priorities that correspond to severity and probability. 
+  - We do this by brainstorming from the perspective of an outside attacker, putting ourselves in a hacker shoes. It helps to start by figuring out what high-value targets an attacker may want to go after. 
+  - From there, you can start to look at possible attack vectors that could be used to gain access to high-value assets. 
+  - High-value data usually includes account information like usernames and passwords 
+    - Any kind of user data is considered high-value, especially if payment processing is involved. 
+
+Part of risk management is to find out what vulnerabilities are on your system and network.
+**Vulnerability Scanning** 
+- A computer program designed to assess computers, computer systems, networks, or applications for weaknesses. 
+  - They can be configured to perform scheduled automated scans of designated systems or networks to look for vulnerabilities, then they generate a report.
+  - Nessus, OpenVAS, and Qualys are some tools. 
+- What *Vulnerability Scanning* does: 
+  - Vulnerability scanners are services that run on your system within your control that conduct periodic scans of configured networks. The service then conducts scans to find and discover hosts on the network.
+  - Once hosts are found, either through a ping sweep or port scanning, more detailed scans are run against discovered hosts.
+    - A port scan of either common ports or all possible valid ports is conducted against discovered hosts to determine what services are listening.
+      - These services are then probed to try to discover more info about the type of service and what version is listening on the relevant port.
+      - This information can then be checked against databases of known vulnerabilities. If a vulnerable version of a service is discovered, the scanner will add it to its report.
+        - Once the scan is finished, the discovered vulnerabilities and hosts are compiled in a report. That way an analyst can quickly and easily see where the problem areas are on the network. 
+      - Found vulnerabilities are prioritized according to severity and other categorization.
+        - Severity takes into account a number of things like how likely the vulnerability is to be exploited. It also considers the type of access the vulnerability would provide to an attacker and whether or not it can be exploited remotely or not. 
+      - Vulnerabilities and the report will have links too detailed and disclose information about the vulnerability. 
+  - Vulnerability scanners will detect lots of things ranging from misconfigured services that represent potential risks, to detecting the presence of backdoors in systems.
+  - Vulnerability scanning can only detect known and disclosed vulnerabilities and insecure configurations. That's why it's important for you to have an automated vulnerability scan conducted regularly. 
+    - The data base also needs to be up-to-date so that the new vulnerabilities can be detected quickly. 
+
+**Penetration Tests** 
+- The practice of attempting to break into a system or network to verify the system in place. 
+  - It's intended to make you think like an attacker and use the same tools and techniques they would use. This way you can test your systems to make sure they protect you like they're supposed to. 
+
+## Privacy Policy  
+
+**Privacy Policies** 
+- Oversee the access and use of sensitive data. They also define what appropriate and authorized use is, and what provisions or restrictions are in place when it comes to how the data is used. 
+
+Having defined and well established privacy policies is good, but we need a way to enforce it.
+- Periodic audits on cases where sensitive data was accessed is a good start.
+  - Auditing data access logs can help ensure that sensitive data is being accessed by those who are authorized to it and using it for the right reasons. 
+- It's good practice to apply the principle of least privilege. 
+  - By not allowing access to this kind of sensitive information by default and if they want access, what they want it for. 
+- We can also correlate requests with usage. Any access that doesn't have a corresponding request should be flagged as a high priority potential breach that needs to be investigated as soon as possible.
+
+Policies will range from sensitive data handling to public communications.
+- Data handling policies should cover the details of how different data is classified.
+  - What makes some data sensitive as opposed to non-sensitive? What's considered confidential data?
+  - Once different data classes are defined, guidelines should be created around how to handle these different types of data. 
+    - If something is considered sensitive or confidential, you'd probably have stipulations that this data shouldn't be stored on media that's easily lost or stolen, like USB sticks or portable hard drives. 
+
