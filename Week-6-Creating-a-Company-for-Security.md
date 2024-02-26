@@ -12,8 +12,7 @@ If your company handles credit card payments, then you have to follow the PCI DS
     - The second is to encrypt the transmission of cardholder data across open public networks. 
     - This is a broad objective; to protect sensitive data that's stored in systems within our control. 
     - The requirements give us specific guidelines on how to get this done. The specifics of these requirements help clarify some of the points, like what constitutes an open network. 
-      - An example of the requirement to protect <
-that the payment information isn't stored beyond the time it's required. 
+      - An example of the requirement to protect that the payment information isn't stored beyond the time it's required. 
         - Once the payment is authorized, authentication data shouldn't be needed anymore and it should be deleted. 
         - This highlights the fact that good security defenses aren't just technical in nature. They are also procedural and policy-based
   - Maintain a Vulnerability Management Program: means that any sensitive data should be directed to data access policies to make sure that customer data isn't misused. 
