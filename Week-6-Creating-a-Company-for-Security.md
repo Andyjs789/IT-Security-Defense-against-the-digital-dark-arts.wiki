@@ -90,3 +90,71 @@ Policies will range from sensitive data handling to public communications.
   - Once different data classes are defined, guidelines should be created around how to handle these different types of data. 
     - If something is considered sensitive or confidential, you'd probably have stipulations that this data shouldn't be stored on media that's easily lost or stolen, like USB sticks or portable hard drives. 
 
+## Data Destruction  
+
+Data destruction is removing or destroying data stored on electronic devices  so that an operating system or application cannot read it. Data destruction is required when a company no longer needs a device, when there are unused or multiple copies of data, or you are required to destroy specific data. 
+There are three categories of data destruction methods: recycling, physical destruction, and third-party destruction. 
+- **Recycling** 
+  - Recycling includes methods that allow for device reuse after data destruction. This option is recommended if you hope to reuse devices internally, sell surplus equipment, or your devices are on loan and are due to be returned. 
+  - Standard Methods:
+    - **Erasing/Wiping**
+      - Cleans all data off a device's hard drive by overwriting it. 
+        - This method is practical when you only have a few devices that need data destroyed, as it takes a long time. Note that it may take multiple passes to wipe highly sensitive data completely. 
+    - **Low-level formatting**
+      - Erases all data written on the hard drive by replacing it with zeros. 
+    - **Standard Formatting** 
+      - Erases the path to the data and not the data itself. Both PCs and Macs have internal tools that can do this: Disk Management for PC and Disk Utility for Macs. 
+- **Physical Destruction** 
+  - Physical destruction includes any method that physically destroys a device to make it difficult to retrieve data from it. You should only use physical destruction if you do not need to reuse the device. However, only completely destroying the device ensures the destruction of all data with physical methods.
+    - Drilling holes directly into the device wipes data out on the sections where there are holes. However, individuals can recover data from the areas that are still intact.
+    - Shredding includes the physical shredding of hard drives, memory cards, CDs, DVDs, and other electronic storage devices. Shredding reduces the potential for recovery. Shredding requires special equipment or outsourcing to another facility. 
+    - Degaussing uses a high-powered magnet which destroys the data on the device. This method effectively destroys large data storage devices and renders the hard drive unusable. As electronic technology changes, this method may become obsolete
+    - Incinerating destroys data by burning the device. Most companies do not have an incinerator on-site. Devices need to be transported to a facility for incineration. Due to this, devices can be lost or stolen in transit. 
+- **Outsourcing**
+  - Outsourcing means using a third-party specializing in data destruction to complete the physical or recycling process. This option appeals to companies that do not have the staff or knowledge to complete the destruction themselves. 
+  - The certificate of destruction serves as a statement of completed destruction of data on electronics, hard drives, or other devices. The certificate includes the client’s contact information, date of service, vendor company name, manifest, signature, method of destruction, and legal statement. However, exercise caution as the certificate does not indicate a level of training, auditing, or any other verification that a vendor is knowledgeable about data destruction. 
+
+# Users  
+## User Habits  
+
+You should never upload confidential information onto a third-party service that hasn't been evaluated by your company.
+A long and complex password requirement is designed to protect against brute force attacks, either against authentication systems or if a hashed password database is stolen. 
+- Granted, if you force a 20 character password on employees, they have a chance to write it down to not forget it and that would compromise security. This is why it's important to know your users, it may be the best option to have that long password, but if the users aren't aware and careful then it wouldn't matter. 
+- Since direct brute-force attacks against authentication infrastructure should be easily detected and blocked by intrusion prevention systems, they can be considered pretty low-risk, but the theft of a password database would be a super serious breach 
+There are a lot of layers and measures to avoid such a critical compromise. 
+- The two attacks that complex passwords are primarily designed to protect against are fairly low-risk.
+- We can even adjust the mandatory password rotation time period. Password reuse is another common user behavior. 
+- The passwords in that database will find their way into password files used for cracking passwords and brute force attacks.
+  - The chances of a bad actor being able to use the password are too high. That's why it's important to make sure employees use new and unique passwords and don't reuse them from other services. 
+  - It's also important to have a password change system check against old passwords. This will prevent users from changing their password back to a previously used potentially compromised password.
+A Greater risk in the workplace that users should be educated on is credential theft from phishing emails. 
+- Phishing emails are pretty effective. They take advantage of people's inclination to open emails without looking at them too closely. 
+- If an email that seems authentic actually leads to a fake login page, users can blindly enter their credentials into the fake site and disclose their credentials to an attacker 
+
+## Third-Party Security  
+
+When you contract services from a third party, you're trusting them to protect your data and any credentials involved. 
+- If they have subpar security, you're undermining your security defenses by potentially opening a new avenue of attack.
+
+You also need to manage the engagements in a controlled way. 
+- This involves conducting a vendor risk review or security assessment. 
+  - In typical vendor security assessments, you ask vendors to complete a questionnaire that covers different aspects of their security policies, procedures and defenses.
+  - The questionnaire is designed to determine whether or not they've implemented good security designs in their organization.
+    - While the questionnaire model is a quick way to assess a third party, it's not ideal.
+    - It relies on the company answering honestly to work with you. 
+      - Its best to verify by requesting for a third-party security assessment report. 
+        - Some of the information on the questionnaire can be verified like third party security audit results and penetration testing reports.
+    - Google made their questionnaire assessment for free. 
+
+For software services or hardware vendors, you might also ask to test the software hardware. 
+- That way you can evaluate it for potential security vulnerabilities or concerns before deciding to contract their services 
+- In the case of third party software, you might be able to conduct some basic vulnerability assessments and tests to ensure the product has some reasonable security.
+
+## Security Training  
+
+Helping others keep security in mind will help decrease the security burdens you'll have as an IT support specialist.
+Creating a culture that makes security a priority isn't easy. You have to reinforce and reward behaviors that boost the security of your organization.
+- Think of the small things we do every day when we use our computers, just entering your password to log in or locking your screen when you walk away from your computer is helpful.
+You also need to justify why these are good behaviors to adopt.
+Making employees retake the training every once a year or so ensures that everyone is up to date on their training.
+- This type of training should cover the most common attack types and how to avoid falling victim to them. This includes things like phishing emails and best practices around password use. 
