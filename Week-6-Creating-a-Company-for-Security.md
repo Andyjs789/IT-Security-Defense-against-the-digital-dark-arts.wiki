@@ -158,3 +158,7 @@ Creating a culture that makes security a priority isn't easy. You have to reinfo
 You also need to justify why these are good behaviors to adopt.
 Making employees retake the training every once a year or so ensures that everyone is up to date on their training.
 - This type of training should cover the most common attack types and how to avoid falling victim to them. This includes things like phishing emails and best practices around password use. 
+
+# Incident Handling  
+## Incident Reporting and Analysis  
+
