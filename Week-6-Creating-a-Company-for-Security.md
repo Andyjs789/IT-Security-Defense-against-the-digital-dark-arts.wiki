@@ -379,3 +379,52 @@ Organizations can reduce IT costs by limiting the number of company-owned mobile
 
   - **Data leakage prevention (DLP):** IT departments can implement DLP software solutions to help manage and protect confidential information. 
  
+# Module 6 Glossary  
+
+- **Data exfiltration:**
+  - The unauthorized transfer of data from a computer. It's also a very important concern when a security incident happens
+
+- **Data handling policies:**
+  -  Should cover the details of how different data is classified
+
+- **Entry point:**
+  -  The act to determine the entry point to figure out how the attacker got in, or what vulnerability the malware exploited
+
+- **High value data:**
+  -  Usually includes account information, like usernames and passwords. Typically, any kind of user data is considered high value, especially if payment processing is involved
+
+- **Impact:**
+  -  The impact of an incident is also an important issue to consider
+
+- **PCI DSS:**
+  -  Payment Card Industry Data Security Standard
+
+- **Penetration testing:**
+  -  The practice of attempting to break into a system or network to verify the systems in place
+
+- **Principle of least privilege:**
+  -  Helps to ensure that sensitive data is only accessed by people who are authorized to access it
+
+- **Privacy policies:**
+  -  Oversees the access and use of sensitive data
+
+- **Recoverability:**
+  -  How complicated and time-consuming the recovery effort will be
+
+- **Screen lock:**
+  -  A security feature that helps prevent unwanted access by creating an action you have to do to gain entry
+
+- **Security:**
+  -  It's all about determining risks or exposure understanding the likelihood of attacks; and designing defenses around these risks to minimize the impact of an attack
+
+- **Severity:**
+  -  Includes factors like what and how many systems were compromised and how the breach affects business functions
+
+- **Threats & password policies:**
+  -  Protects Data & IP, Data Protection, Infrastructure Defense, Identity Management, and users
+
+- **Vendor risk review:**
+  -  Questionnaire that covers different aspects of their security policies procedures and defenses
+
+- **Vulnerability scanner:**
+  -  Detect lots of things, ranging from misconfigured services that represent potential risks, to detecting the presence of back doors and systems
