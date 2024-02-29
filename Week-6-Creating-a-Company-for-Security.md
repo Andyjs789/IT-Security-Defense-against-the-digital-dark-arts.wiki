@@ -291,7 +291,7 @@ Update firewall rules and ACLs if an exposure was discovered in the course of th
 Create new definitions and rules for intrusion detection systems that can watch for the signs of the same attack again.
 Stay vigilant and prepared to protect your system from attacks.
 
-**Mobile Security and Privacy** 
+## Mobile Security and Privacy 
 
 Mobile devices travel with us and they aren't protected by the same level of physical security as a server in a data center.
 - One of the most basic protections you can enable on a smartphone or tablet is a **Screen Lock**
