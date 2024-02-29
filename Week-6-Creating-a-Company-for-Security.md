@@ -162,3 +162,220 @@ Making employees retake the training every once a year or so ensures that everyo
 # Incident Handling  
 ## Incident Reporting and Analysis  
 
+The very first step of handling an incident is to detect it in the first place. 
+- It's the hope that intrusion detection systems caught the incident. 
+
+The next step is to analyze it and determine the effects and scope of damage. 
+- Was it a data leak or information disclosure? If so, what information got out? How bad is it, where systems compromised? What systems and what level of access did they manage to get? Is it a malware infection? What systems were infected? 
+  - Some attacks are really obvious with very clear signs of an intrusion, like a defaced web page or unusual processes consuming all resources in the system. 
+  - Others may be way more subtle and almost impossible to detect. Like a small change to a single system configuration file. 
+    - This is why having good monitoring in place is so important along with understanding your baseline.
+      - Once you figure out what normal traffic looks like on your network and what services you expect to see, outliers will be easier to detect.
+        - This is important because every false lead that the incident response team has to investigate means time and resources wasted. This has the potential to allow real intrusions to go undetected and uninvestigated longer.
+- During detection and scoping correlating data from different systems can reveal a much bigger picture of what's happened. It might show how an intruder gained access.
+  - EX: You could see a connection event logged by the firewall from a suspicious IP address. Searching for other events related to this IP address may reveal login attempts in the authentication logs for a system. 
+    - This would provide insight into where the attacker is coming from and what they attempted to do on the network.
+    - The authentication logs would also indicate whether or not they were able to successfully log into an account.
+
+The next step is to contain the breach to prevent further damage.
+- For system compromises and malware infection, this is a time sensitive step. 
+  - You don't want the malware or attacker to use one compromised machine to pivot to other machines inside your network.
+- Containment strategies will vary depending on the nature of the incident.
+  - If an account was compromised, change the password immediately. If the owner is unable to change the password right away, then lock the account, also revoke any long live authentication tokens.
+  - If it's a malware infection, can our anti malware software quarantine or remove the infection.
+    - If not, the infected machine needs to be removed from the network as soon as possible to prevent lateral movement around the network
+      - To do this, you can adjust network based firewall rules to effectively quarantine the machine. You can also move the machine to a separate V Land used for security quarantining purposes. 
+        - This would be a V-land with strict restrictions and filtering applied to prevent further infection of other systems and networks.
+- Attackers will usually try to cover their tracks by modifying logs and deleting files, especially when they suspect they've been caught. They'll take measures to make sure they keep their access to compromised systems. 
+  - This could involve installing a backdoor or some kind of remote access malware.
+  - Another step to watch out for is creating a new user account that they can use to authenticate with in the future. 
+    - With effective logging, configurations and systems in place. These activities would show up in audit logs. So this type of access should be detected during an incident investigation. 
+
+Another part of incident analysis is determining severity, impact and recovery ability of the incident.
+- Severity includes factors like what and how many systems were compromised and how the breach affects business functions.
+  - The impact of an incident is also an important issue to consider.
+    - If the organization only had one web server and it was compromised, it might be considered a much higher severity breach than if one server was compromised in an organization where they had hundreds of servers. 
+- **Data Exfiltration**
+  - The unauthorized transfer of data from a computer. 
+
+Hackers may try to steal data for a number of reasons. 
+- They may want to steal account information to provide access later. 
+- They may target business data to publish online to cause financial loss or damage to the organization's reputation. 
+- The attacker may just want to cause damage and destruction which might involve the leading or corrupting data.
+
+**Recoverability** 
+- How complicated and time-consuming the recovery effort will be.  
+
+## Incident Response Reading  
+
+**Incident Response** 
+- When you’ve had a data breach, you may need forensic analysis to analyze the attack. This analysis usually involves extensive evidence gathering. 
+
+**Regulated Data** 
+- Many types of data are subject to government regulations that require you to take extra care when handling it. 
+  - **Protected Health Information**
+    - This information is regulated by the Health Insurance Portability and Accountability Act (HIPAA). It is personally identifiable health information that relates to:
+      - Past, present, or future physical or mental health or condition of an individual
+
+      - Administration of health care to the individual by a covered provider (for example, a hospital or doctor)
+
+      - Past, present, or future payment for the provision of health care to the individual 
+  - **Credit card or Payment Card Industry (PCI) Information** 
+    - This is information related to credit, debit, or other payment cards. PCI data is governed by the Payment Card Industry Data Security Standard (PCI DSS), a global information security standard designed to prevent fraud through increased control of credit card data. 
+  - **Personally Identifiable Information (PII)** 
+    - PII is a category of sensitive information associated with a person. Examples include addresses, Social Security Numbers, or similar personal ID numbers. 
+  - **Federal Information Security Management Act (FISMA) Compliance** 
+    - FISMA requires federal agencies and those providing services on their behalf to develop, document, and implement specific IT security programs and to store data on U.S. soil. 
+      - For example, organizations like NASA, the National Institutes of Health, the Department of Veteran Affairs—and any contractors processing or storing data for them—need to comply with FISMA. 
+  - **Export Administration Regulation (EAR) Compliance** 
+    - EAR is a set of U.S. government regulations administered by the U.S. Department of Commerce’s Bureau of Industry and Security (BIS). These regulations govern the export and re-export of commercial and dual-use goods, software, and technology.
+      - Dual-use goods are items that can be used both for civilian and military applications. 
+
+**Digital Rights Management (DRM)** 
+- Digital Rights Management (DRM) technologies can help ensure data regulations compliance. DRM technology comes in the form of either software or hardware solutions. 
+  - Both options allow content creators to prevent deliberate piracy and unauthorized usage. 
+- DRM often involves using codes that prohibit content copying or limit the number of devices that can access a product. Content creators can also use DRM applications to restrict what users can do with their material. They can encrypt digital media so only someone with the decryption key can access it. This gives content creators and copyright holders a way to:
+  - Restrict users from editing, saving, sharing, printing, or taking screenshots of content or products
+  - Set expiration dates on media to prevent access beyond that date or limit the number of times users can access the media
+  - Limit access to specific devices, Internet Protocol (IP) addresses, or location, such as limiting content to people in a specific country.  
+- Organizations can use these DRM capabilities to protect sensitive data. DRM enables organizations to track who has viewed files, control access, and manage how people use the files. It also prevents files from being altered, duplicated, saved, or printed. DRM can help organizations comply with data protection regulations 
+**End User License Agreement (EULA)** 
+- End User Licensing Agreements (EULAs) are similar to DRM in specifying certain rights and restrictions that apply to the software. You often encounter EULA statements when installing a software package, accessing a website, sharing a file, or downloading content. 
+- A EULA is usually considered a legally binding agreement between the owner of a product (e.g., a software publisher) and the product's end-user. The EULA specifies the rights and restrictions that apply to the software, and it’s usually presented to users during installation or setup of the software. You can’t complete an installation (or access, share, or download data) until you agree to the terms written in the EULA statement. 
+
+Unlike DRM restrictions, EULAs are only valid if you agree to it (i.e., you check a box or click the ‘I Agree’ button). DRM restrictions don’t require your agreement—or rely on you to keep that agreement. DRMs are built into the product they protect, making it easier for content creators to ensure users do not violate restrictions.
+
+**Chain of Custody** 
+- “Chain of custody” refers to a process that tracks evidence movement through its collection, safeguarding, and analysis lifecycle. Maintaining the chain of custody makes it difficult for someone to argue that the evidence was tampered with or mishandled. 
+- Your chain of custody documentation should answer the following questions. Documentation for these questions must be maintained and filed in a secure location for current and future reference.
+  - Who collected the evidence? Evidence can include the afflicted or used devices, media, and associated peripherals.
+
+  - How was the evidence collected, and where was it located?
+
+  - Who seized and possessed the evidence?
+
+  - How was the evidence stored and protected in storage? The procedures involved in storing and protecting evidence are called evidence-custodian procedures. 
+
+  - Who took the evidence out of storage and why? Ongoing documentation of the names of individuals who check out evidence and why must be kept. 
+
+When a data breach occurs, forensic analysis usually involves taking an image of the disk. This makes a virtual copy of the hard drive. The copy lets an investigator analyze the disk’s contents without modifying or altering the original files. An alteration compromises the integrity of the evidence. This kind of compromised integrity is what you want to avoid when performing forensic investigations. 
+
+## Incident Response and Recovery  
+
+Take care when removing malware from systems, because some malware is designed to be very persistent, which means it's resistant to being removed.
+But before we can start the recovery, we have to contain the incident. This might involve shutting down affected systems to prevent further damage or spread of an infection. 
+- The containment strategy varies depending on the nature of the affected system.
+  - Let's say a critical piece of networking infrastructure was compromised. A quick shutdown may not work since it would impact other business operations. 
+  - Removing networking access might trigger fail safes and attack software or malware.  
+  - Let's say a piece of malware is designed to periodically check into a command and control server. Severing network communications with the infected host might cause the malware to trigger a self-destruct function in an attempt to destroy evidence. 
+- Forensic analysis may need to be done to analyze the attack. 
+  - Affected machines might be investigated very closely to determine exactly what the attacker did. This is usually done by taking an image of the disk, essentially making a virtual copy of the hard drive.  
+  - This lets the investigator analyze the contents of the disk without the risk of modifying or altering the original files.
+  - Forensic evidence is super useful for providing details of the attack to the security community. 
+    - It allows other security teams to be aware of new threats and lets them better defend themselves.
+    - Because an incident can have legal implications for the company, a lawyer should be available to consult and advise on the legal aspects of the investigation. It's crucial in order to avoid complications or issues of liability.
+  
+We'll need to use information from the analysis to prevent any further intrusions or infections
+- First, we determine the entry point to figure out how the attacker got in or what vulnerability the malware exploited.
+  - This needs to be done at the same time as the cleanup. If you remove the malware infection without also addressing the underlying vulnerability, systems could become re-infected right after you clean them up. 
+- Postmortems can be a great way to document incidents.
+- If a critical system has been compromised, remediation can be complicated because of downtime during remediation and recovery,
+  - The logs have to be audited to determine exactly what the attacker did while they had access to the system. 
+
+When all traces of the attack have been removed and discovered and the known vulnerabilities have been closed, you can move on to the last step.
+That's when systems need to be thoroughly tested to make sure proper functionality has been restored.
+- This is to watch for any additional signs of an intrusion in case something was missed during the cleanup. 
+- It's also possible that the attacker will attempt to attack the same target again and there's a very high chance that they use the same or similar attack methodology on other targets in your network. 
+
+Update firewall rules and ACLs if an exposure was discovered in the course of the investigation. 
+Create new definitions and rules for intrusion detection systems that can watch for the signs of the same attack again.
+Stay vigilant and prepared to protect your system from attacks.
+
+**Mobile Security and Privacy** 
+
+Mobile devices travel with us and they aren't protected by the same level of physical security as a server in a data center.
+- One of the most basic protections you can enable on a smartphone or tablet is a **Screen Lock**
+  - You might enter a pin or password, you might draw a pattern on screen or you might use biometric data like a fingerprint or even your face to unlock the device.
+- What if someone steals the device and reboots it or takes it apart to get the storage directly? 
+  - To help protect against this, enable storage encryption on your mobile devices.
+- What about protecting the data on your device from an app that's installed on your device? 
+  - End users should be able to control which apps on their mobile device have access to what data.
+  - Mobile operating systems have defined permissions that control which app has access to which systems or data.
+    - Each OS has a list of permissions and the app requests access to the specific permissions that it needs.
+      - Mobile apps will request permission either when they are first installed or when they first try to use the permission.
+      - At times an end user might deny an app access to a permission that it needs, making that app unable to function properly.
+
+## BYOD 
+
+**Bring Your Own Device (BYOD)**
+
+Organizations can reduce IT costs by limiting the number of company-owned mobile devices issued to employees. Instead, businesses are passing on the costs of mobile devices and cellular services to employees by allowing employees to bring their own devices for business use. 
+
+**BYOD Threats** 
+
+  - **Loss or theft** could result in an organization’s data being stolen or the lost device being used to gain unauthorized access to a company’s network.
+
+  - **Data loss**, including:
+
+    - **Data leakage** losses can happen when a computing device is lost or compromised; when an employee accidentally saves or sends confidential information to the wrong destination; when a disgruntled employee exposes data maliciously; or when viruses, malware, phishing attacks, etc. penetrate organizations’ networks.   
+
+    - **Data portability** losses can occur when former employees take company data with them on their BYOD when they resign or are fired by the organization. 
+
+  - **Security vulnerabilities** are any type of weakness in the security of a device or network that provides access for a threat to penetrate the system.
+
+  - **Meddler in the middle attacks (MITM)** occur when an attacker monitors the data transfers between two sources with the intent to copy and/or interfere with that information. One of the most common opportunities for an MITM attack arises  when a mobile device accesses important information through a public Wi-Fi connection, such as at a hotel or restaurant. 
+
+  - **Malware** is malicious software that can be used to steal, modify, or delete data. It can also be used to gain unauthorized access to a device or network.
+
+  - **Jailbreaking** happens when a manufacturer’s protective restrictions are removed on a mobile device. Without these restrictions, a device becomes vulnerable to the risk of the user unknowingly installing malicious software.
+
+**Solutions** 
+
+  - **Develop a bring your own device (BYOD) policy:** IT departments and organizations can create written policies that detail the minimum technology requirements for permitted BYODs, provide instructions for employees on how to properly secure their devices, and list the rules for safe data access and storage. 
+
+  - **Use Mobile Device Management (MDM) software:** MDM software can be used to enforce BYOD policy requirements for mobile devices to help secure company data and networks. IT departments can use MDM software to: 
+
+     - Automatically install apps and updates, including antivirus and anti-malware software
+
+     - Configure secure connections to an organization’s wireless networks 
+
+     - Encrypt storage on devices
+
+     - Require a lock screen and password
+
+     - Remote wipe a mobile device that is lost or stolen
+
+     - Block the execution of certain apps
+
+     - Meet compliance standards
+
+     - Prevent data being shared or stored in unauthorized locations
+
+     - Manage devices remotely
+
+  - **Use an Enterprise Mobile Management (EMM) system:** MDM policies are specific to mobile operating systems. In order to distribute MDM policies across Android, iOS, and other mobile operating systems, the BYODs can be enrolled through an Enterprise Mobility Management (EMM) system.
+
+  - **Require the use of multi-factor authentication (MFA):** Users can be authenticated by presenting more than one method of identification. Some common identification factors include:
+
+     - **Something you know:** a password or pin number
+
+     - **Something you have:** a physical token, like an ATM or bank card, USB device, key fob, or OTP (one-time password)
+
+     - **Something you are:** biometric data, like a fingerprint, voice signature, facial recognition, or retina scan 
+
+     - **Somewhere you are:** location-dependent access, like a Global Positioning System (GPS) location
+
+     - **Something you do:** gestures, like swipe patterns; Turing tests, like CAPTCHA; or normal patterns of behavior, like regular login and logout times 
+
+  - **Set an acceptable use policy (AUP):** Organizations could create policies that set a code of conduct for use of the companies’ data, systems, network, and other resources. 
+
+  - **Use non-disclosure agreements (NDA):** Organizations can create legally binding contracts with employees to assert the confidentiality and security policies for the companies’ data and intellectual property. 
+
+  - **Restrict data access:** IT departments should protect company data by limiting access to only those employees who need access to perform their jobs.  
+
+  - **Educate staff about data security:** Organizations can provide training manuals and seminars to inform employees about network security risks and to instruct on how to secure their BYODs.
+
+  - **Back up device data:** IT departments need to create backup policies for all important data. This should include a schedule for frequency of backups, storage space for the back-up copies, how long back-ups should be stored, and disaster recovery plans. 
+
+  - **Data leakage prevention (DLP):** IT departments can implement DLP software solutions to help manage and protect confidential information. 
+ 
